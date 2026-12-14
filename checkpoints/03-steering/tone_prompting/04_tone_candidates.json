@@ -1,0 +1,155 @@
+{
+  "model": "google/gemma-3-1b-it",
+  "model_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+  "sae_repo": "google/gemma-scope-2-1b-it",
+  "sae_revision": "b0fa29457c3601df0a70c48a15534c738d7c10e0",
+  "hook": "post-block residual stream; zero-based layer",
+  "scale_definition": "max(activations[feature_id, :]) in <sae_id>/examples.safetensors at sae_revision. Checked against Neuronpedia maxActApprox (rounded).",
+  "label_source": "Original English explanation from each Neuronpedia feature URL, cross-checked with public explanation exports.",
+  "candidates": [
+    {
+      "tone": "Joy",
+      "layer": 17,
+      "feature_id": 6483,
+      "label": "happiness, contentment, and fulfillment",
+      "observed_max": 690.3739624023438,
+      "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/6483"
+    },
+    {
+      "tone": "Joy",
+      "layer": 13,
+      "feature_id": 4543,
+      "label": "happiness and cheerfulness",
+      "observed_max": 324.52362060546875,
+      "sae_id": "resid_post/layer_13_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/13-gemmascope-2-res-16k/4543"
+    },
+    {
+      "tone": "Excitement",
+      "layer": 17,
+      "feature_id": 2409,
+      "label": "positive affirmations and enthusiasm",
+      "observed_max": 855.8153076171875,
+      "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/2409"
+    },
+    {
+      "tone": "Excitement",
+      "layer": 13,
+      "feature_id": 12801,
+      "label": "expressing excitement",
+      "observed_max": 357.4964904785156,
+      "sae_id": "resid_post/layer_13_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/13-gemmascope-2-res-16k/12801"
+    },
+    {
+      "tone": "Gratitude",
+      "layer": 17,
+      "feature_id": 1750,
+      "label": "expressing gratitude",
+      "observed_max": 1566.52783203125,
+      "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/1750"
+    },
+    {
+      "tone": "Gratitude",
+      "layer": 17,
+      "feature_id": 14216,
+      "label": "expressing thanks and appreciation",
+      "observed_max": 759.637939453125,
+      "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/14216"
+    },
+    {
+      "tone": "Calmness",
+      "layer": 17,
+      "feature_id": 5144,
+      "label": "calm, formal, detached tone",
+      "observed_max": 708.962646484375,
+      "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/5144"
+    },
+    {
+      "tone": "Calmness",
+      "layer": 13,
+      "feature_id": 7798,
+      "label": "calm, quiet, peaceful, subdued",
+      "observed_max": 135.2951202392578,
+      "sae_id": "resid_post/layer_13_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/13-gemmascope-2-res-16k/7798"
+    },
+    {
+      "tone": "Sadness",
+      "layer": 17,
+      "feature_id": 6062,
+      "label": "melancholic and sad feelings",
+      "observed_max": 941.2191162109375,
+      "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/6062"
+    },
+    {
+      "tone": "Sadness",
+      "layer": 13,
+      "feature_id": 15275,
+      "label": "slightly melancholic tone",
+      "observed_max": 382.93267822265625,
+      "sae_id": "resid_post/layer_13_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/13-gemmascope-2-res-16k/15275"
+    },
+    {
+      "tone": "Frustration",
+      "layer": 17,
+      "feature_id": 3370,
+      "label": "frustration and annoyance",
+      "observed_max": 373.962890625,
+      "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/3370"
+    },
+    {
+      "tone": "Frustration",
+      "layer": 7,
+      "feature_id": 10931,
+      "label": "exasperation or exasperated tone",
+      "observed_max": 43.76642608642578,
+      "sae_id": "resid_post/layer_7_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/7-gemmascope-2-res-16k/10931"
+    },
+    {
+      "tone": "Anxiety",
+      "layer": 17,
+      "feature_id": 16043,
+      "label": "sense of unease",
+      "observed_max": 678.1243286132812,
+      "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/16043"
+    },
+    {
+      "tone": "Anxiety",
+      "layer": 7,
+      "feature_id": 8797,
+      "label": "expressing worry about",
+      "observed_max": 151.79977416992188,
+      "sae_id": "resid_post/layer_7_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/7-gemmascope-2-res-16k/8797"
+    },
+    {
+      "tone": "Surprise",
+      "layer": 13,
+      "feature_id": 2213,
+      "label": "expressions of amazement or disbelief",
+      "observed_max": 278.689453125,
+      "sae_id": "resid_post/layer_13_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/13-gemmascope-2-res-16k/2213"
+    },
+    {
+      "tone": "Surprise",
+      "layer": 13,
+      "feature_id": 15019,
+      "label": "surprise and astonishment",
+      "observed_max": 231.97293090820312,
+      "sae_id": "resid_post/layer_13_width_16k_l0_medium",
+      "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/13-gemmascope-2-res-16k/15019"
+    }
+  ]
+}

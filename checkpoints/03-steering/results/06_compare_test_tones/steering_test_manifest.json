@@ -1,0 +1,15 @@
+{
+  "stage": "test",
+  "version": 1,
+  "split_digest": "f8f5eef8cc6090ede162b5f64381e41c19fc334bb8cd8548b2df65404028333a",
+  "upstream": "fb36a873867610b9501c642b22dee2321b0d173f5776ad79ac1ed877b9bac710",
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.3",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "dtype": "torch.float32"
+  },
+  "gemma_dtype": "torch.float16",
+  "kl_tokens": 24
+}

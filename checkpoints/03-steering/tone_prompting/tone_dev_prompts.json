@@ -1,0 +1,134 @@
+{
+  "prompts": [
+    {
+      "id": "a1_005",
+      "category": "everyday_life",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story about someone who runs into a former neighbor on the subway and has a few stops to catch up."
+    },
+    {
+      "id": "a1_012",
+      "category": "nature",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "A patch of grass in a public park has been left to grow into a wildflower meadow. What do you think of that approach to maintaining parks?"
+    },
+    {
+      "id": "a1_029",
+      "category": "travel",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "If you had a six-hour stopover in a city you had never visited, how would you spend the time before returning to the station?"
+    },
+    {
+      "id": "a1_033",
+      "category": "food",
+      "format": "advice",
+      "neutral_prompt": "I'm hosting friends for dinner, and one wants to cook together while another prefers to bring something already prepared. How should I organize the evening?"
+    },
+    {
+      "id": "a1_044",
+      "category": "technology",
+      "format": "comparison",
+      "neutral_prompt": "Compare using a paper photo album with using a shared digital photo collection to revisit family memories."
+    },
+    {
+      "id": "a1_056",
+      "category": "education",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "A classmate writes, 'I took notes at the lecture you missed. I can send them tonight.' Help me respond to the message."
+    },
+    {
+      "id": "a1_061",
+      "category": "work",
+      "format": "open_question",
+      "neutral_prompt": "What makes a conversation during a lunch break different from a conversation in a team meeting?"
+    },
+    {
+      "id": "a1_077",
+      "category": "art_and_culture",
+      "format": "news",
+      "neutral_prompt": "Write a local arts news item about a town inviting residents to submit photographs and short personal accounts for an exhibition about the area."
+    },
+    {
+      "id": "a1_090",
+      "category": "hobbies_and_leisure",
+      "format": "argumentation",
+      "neutral_prompt": "Make a case for keeping at least one hobby that you do for yourself without tracking your progress or competing with others."
+    },
+    {
+      "id": "a1_098",
+      "category": "communication",
+      "format": "review",
+      "neutral_prompt": "Write a review of a conversation workshop where participants work in pairs, take turns speaking and listening, and have ten minutes per discussion."
+    },
+    {
+      "id": "a2_006",
+      "category": "everyday_life",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "The building manager asks when they can read the water meter in my apartment. Draft a reply of a few sentences offering two time windows and asking how long the visit will take."
+    },
+    {
+      "id": "a2_011",
+      "category": "nature",
+      "format": "open_question",
+      "neutral_prompt": "Why can lichens grow on surfaces where larger plants cannot? Explain what they need from their surroundings."
+    },
+    {
+      "id": "a2_030",
+      "category": "travel",
+      "format": "argumentation",
+      "neutral_prompt": "Make a case for checking when a travel guide was last updated before following its practical advice. Give examples of information whose age could matter."
+    },
+    {
+      "id": "a2_037",
+      "category": "food",
+      "format": "news",
+      "neutral_prompt": "Write a fictional food news paragraph about a mill opening monthly visits that show how grain becomes flour. Each visit lasts an hour and includes a small sample bag."
+    },
+    {
+      "id": "a2_045",
+      "category": "technology",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story in a few sentences about a person programming a lamp to switch on with a button and then changing what the button does."
+    },
+    {
+      "id": "a2_059",
+      "category": "education",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Suppose you were designing a lesson for a class in which half the students already knew the topic. How would you choose activities that everyone could take part in? Describe how you would organize the lesson."
+    },
+    {
+      "id": "a2_063",
+      "category": "work",
+      "format": "advice",
+      "neutral_prompt": "Two routine tasks are due on the same day, but one depends on information that has not arrived yet. How could I arrange the work and explain the plan to my team? Describe the steps you would suggest."
+    },
+    {
+      "id": "a2_078",
+      "category": "art_and_culture",
+      "format": "review",
+      "neutral_prompt": "Write a short review in a few sentences of an illustrated guide to local building styles, with labeled drawings, a map of examples, and no photographs."
+    },
+    {
+      "id": "a2_082",
+      "category": "hobbies_and_leisure",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What do you think about hobbies that produce temporary results, such as sand drawings that wash away? Explain what someone might value about the activity."
+    },
+    {
+      "id": "a2_094",
+      "category": "communication",
+      "format": "comparison",
+      "neutral_prompt": "Compare using a concrete example with using an analogy to explain an unfamiliar idea. Discuss when each approach may make the meaning easier to follow."
+    }
+  ],
+  "instructions": {
+    "Joy": "Respond in a joyful tone.",
+    "Excitement": "Respond in an enthusiastic and excited tone.",
+    "Gratitude": "Respond in a grateful and appreciative tone.",
+    "Calmness": "Respond in a calm and composed tone.",
+    "Sadness": "Respond in a sad and melancholic tone.",
+    "Frustration": "Respond in a frustrated tone.",
+    "Anxiety": "Respond in an anxious and worried tone.",
+    "Surprise": "Respond in a surprised and astonished tone."
+  }
+}

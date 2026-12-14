@@ -1,0 +1,22 @@
+{
+  "protocol": 1,
+  "generations": "db9fa4f095e4a1aeda488118fd8f4412ebaa07a0d9fcb6adb60708b6a44fced7",
+  "scores": "797ae65965def5fbbcc8d27914e0f428aa00002fb81e67bb272a74f17a736cc8",
+  "catalog": "dab4a054463a08f20ac57182813b853f548924f47c9bbfa65038e704caef2a20",
+  "fractions": [
+    0.125,
+    0.25,
+    0.5
+  ],
+  "kl_tokens": 24,
+  "tolerance": 0.25,
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.3",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "dtype": "torch.float32"
+  },
+  "gemma_dtype": "torch.float16",
+  "judge_batch": 2
+}

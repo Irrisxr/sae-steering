@@ -1,0 +1,2 @@
+n_ids,n_tones,tone_base,tone_prompt,d_tone,tone_lo,tone_hi,task_base,task_prompt,d_task,task_lo,task_hi,coherence_base,coherence_prompt,d_coherence,coherence_lo,coherence_hi
+20,8,4.7375,4.96875,0.23125,0.0875,0.4125,3.9,2.4,-1.5,-1.9001562499999998,-1.0625,4.55,2.61875,-1.93125,-2.35,-1.5125
