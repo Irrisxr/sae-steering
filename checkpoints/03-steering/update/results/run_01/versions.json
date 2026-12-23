@@ -1,0 +1,6 @@
+{
+  "gemma": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+  "judge": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "torch": "2.13.0+cu126",
+  "gpu": "NVIDIA A100-SXM4-80GB"
+}

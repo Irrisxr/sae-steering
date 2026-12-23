@@ -1,0 +1,10 @@
+target,method,key,n_tokens,repeat3,hit_limit,kl,ppl
+Anxiety,prompting,test_prompt_Anxiety,287.26,0.04973501515523624,0.73,,4.774876788638274
+Calmness,prompting,test_prompt_Calmness,280.34,0.019879681910458157,0.71,,1.7740445792420945
+Excitement,prompting,test_prompt_Excitement,277.72,0.020310885502325023,0.65,,3.5888687946781643
+Frustration,prompting,test_prompt_Frustration,262.8,0.03408940075864819,0.54,,4.657024302437439
+Gratitude,prompting,test_prompt_Gratitude,282.95,0.02640130532068918,0.66,,2.6349257062294034
+Joy,prompting,test_prompt_Joy,273.2,0.02640257601603925,0.57,,4.085486833516074
+Sadness,prompting,test_prompt_Sadness,286.91,0.021712262763469426,0.8,,5.548704453916339
+Surprise,prompting,test_prompt_Surprise,275.83,0.025759840770843388,0.64,,4.9677645339497944
+all,baseline,base,290.63,0.02180802643938668,0.78,,1.2983264095844897

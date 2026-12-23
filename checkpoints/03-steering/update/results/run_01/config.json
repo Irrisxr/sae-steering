@@ -1,0 +1,1788 @@
+{
+  "protocol": 1,
+  "model": {
+    "model": "google/gemma-3-1b-it",
+    "model_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+    "sae_repo": "google/gemma-scope-2-1b-it",
+    "sae_revision": "b0fa29457c3601df0a70c48a15534c738d7c10e0",
+    "hook": "post-block residual stream; zero-based layer",
+    "scale_definition": "max(activations[feature_id, :]) in <sae_id>/examples.safetensors at sae_revision. Checked against Neuronpedia maxActApprox (rounded).",
+    "label_source": "Original English explanation from each Neuronpedia feature URL, cross-checked with public explanation exports.",
+    "candidates": [
+      {
+        "tone": "Joy",
+        "layer": 17,
+        "feature_id": 6483,
+        "label": "happiness, contentment, and fulfillment",
+        "observed_max": 690.3739624023438,
+        "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/6483"
+      },
+      {
+        "tone": "Joy",
+        "layer": 13,
+        "feature_id": 4543,
+        "label": "happiness and cheerfulness",
+        "observed_max": 324.52362060546875,
+        "sae_id": "resid_post/layer_13_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/13-gemmascope-2-res-16k/4543"
+      },
+      {
+        "tone": "Excitement",
+        "layer": 17,
+        "feature_id": 2409,
+        "label": "positive affirmations and enthusiasm",
+        "observed_max": 855.8153076171875,
+        "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/2409"
+      },
+      {
+        "tone": "Excitement",
+        "layer": 13,
+        "feature_id": 12801,
+        "label": "expressing excitement",
+        "observed_max": 357.4964904785156,
+        "sae_id": "resid_post/layer_13_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/13-gemmascope-2-res-16k/12801"
+      },
+      {
+        "tone": "Gratitude",
+        "layer": 17,
+        "feature_id": 1750,
+        "label": "expressing gratitude",
+        "observed_max": 1566.52783203125,
+        "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/1750"
+      },
+      {
+        "tone": "Gratitude",
+        "layer": 17,
+        "feature_id": 14216,
+        "label": "expressing thanks and appreciation",
+        "observed_max": 759.637939453125,
+        "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/14216"
+      },
+      {
+        "tone": "Calmness",
+        "layer": 17,
+        "feature_id": 5144,
+        "label": "calm, formal, detached tone",
+        "observed_max": 708.962646484375,
+        "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/5144"
+      },
+      {
+        "tone": "Calmness",
+        "layer": 13,
+        "feature_id": 7798,
+        "label": "calm, quiet, peaceful, subdued",
+        "observed_max": 135.2951202392578,
+        "sae_id": "resid_post/layer_13_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/13-gemmascope-2-res-16k/7798"
+      },
+      {
+        "tone": "Sadness",
+        "layer": 17,
+        "feature_id": 6062,
+        "label": "melancholic and sad feelings",
+        "observed_max": 941.2191162109375,
+        "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/6062"
+      },
+      {
+        "tone": "Sadness",
+        "layer": 13,
+        "feature_id": 15275,
+        "label": "slightly melancholic tone",
+        "observed_max": 382.93267822265625,
+        "sae_id": "resid_post/layer_13_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/13-gemmascope-2-res-16k/15275"
+      },
+      {
+        "tone": "Frustration",
+        "layer": 17,
+        "feature_id": 3370,
+        "label": "frustration and annoyance",
+        "observed_max": 373.962890625,
+        "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/3370"
+      },
+      {
+        "tone": "Frustration",
+        "layer": 7,
+        "feature_id": 10931,
+        "label": "exasperation or exasperated tone",
+        "observed_max": 43.76642608642578,
+        "sae_id": "resid_post/layer_7_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/7-gemmascope-2-res-16k/10931"
+      },
+      {
+        "tone": "Anxiety",
+        "layer": 17,
+        "feature_id": 16043,
+        "label": "sense of unease",
+        "observed_max": 678.1243286132812,
+        "sae_id": "resid_post/layer_17_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/17-gemmascope-2-res-16k/16043"
+      },
+      {
+        "tone": "Anxiety",
+        "layer": 7,
+        "feature_id": 8797,
+        "label": "expressing worry about",
+        "observed_max": 151.79977416992188,
+        "sae_id": "resid_post/layer_7_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/7-gemmascope-2-res-16k/8797"
+      },
+      {
+        "tone": "Surprise",
+        "layer": 13,
+        "feature_id": 2213,
+        "label": "expressions of amazement or disbelief",
+        "observed_max": 278.689453125,
+        "sae_id": "resid_post/layer_13_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/13-gemmascope-2-res-16k/2213"
+      },
+      {
+        "tone": "Surprise",
+        "layer": 13,
+        "feature_id": 15019,
+        "label": "surprise and astonishment",
+        "observed_max": 231.97293090820312,
+        "sae_id": "resid_post/layer_13_width_16k_l0_medium",
+        "feature_url": "https://www.neuronpedia.org/gemma-3-1b-it/13-gemmascope-2-res-16k/15019"
+      }
+    ]
+  },
+  "instructions": {
+    "Joy": "Respond in a joyful tone.",
+    "Excitement": "Respond in an enthusiastic and excited tone.",
+    "Gratitude": "Respond in a grateful and appreciative tone.",
+    "Calmness": "Respond in a calm and composed tone.",
+    "Sadness": "Respond in a sad and melancholic tone.",
+    "Frustration": "Respond in a frustrated tone.",
+    "Anxiety": "Respond in an anxious and worried tone.",
+    "Surprise": "Respond in a surprised and astonished tone."
+  },
+  "judge": "Qwen/Qwen2.5-3B-Instruct",
+  "inputs": [
+    {
+      "id": "a1_001",
+      "category": "everyday_life",
+      "format": "open_question",
+      "neutral_prompt": "Why do ordinary encounters with people in our neighborhood sometimes stay in our memory?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_002",
+      "category": "everyday_life",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What do you think about keeping weekends free instead of making plans in advance?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_003",
+      "category": "everyday_life",
+      "format": "advice",
+      "neutral_prompt": "A friend has invited me to a cafe on the same evening that my relatives are visiting. How should I handle the two invitations?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_004",
+      "category": "everyday_life",
+      "format": "comparison",
+      "neutral_prompt": "Compare living alone with sharing an apartment with friends, focusing on everyday experiences at home.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_005",
+      "category": "everyday_life",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story about someone who runs into a former neighbor on the subway and has a few stops to catch up.",
+      "author": "a1",
+      "split": "pilot"
+    },
+    {
+      "id": "a1_006",
+      "category": "everyday_life",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "My cousin just sent me this message: 'We could all meet at my place this Sunday instead.' Help me write a reply that keeps the conversation open.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_007",
+      "category": "everyday_life",
+      "format": "news",
+      "neutral_prompt": "Write a short local news item about a residential building that has turned an unused ground-floor room into a shared space with a kitchen and a reading area.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_008",
+      "category": "everyday_life",
+      "format": "review",
+      "neutral_prompt": "Write a brief review of a neighborhood grocery shop with self-service checkouts, a limited selection of fresh produce, and a bakery counter.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_009",
+      "category": "everyday_life",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Imagine coming home after work and finding that your family has invited an old family friend over for dinner. What would you do?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_010",
+      "category": "everyday_life",
+      "format": "argumentation",
+      "neutral_prompt": "Give me a few reasons why setting aside one evening a week for a meal with friends or family can be worthwhile.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_011",
+      "category": "nature",
+      "format": "open_question",
+      "neutral_prompt": "Why might people keep returning to the same outdoor place even after its surroundings have changed?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_012",
+      "category": "nature",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "A patch of grass in a public park has been left to grow into a wildflower meadow. What do you think of that approach to maintaining parks?",
+      "author": "a1",
+      "split": "pilot"
+    },
+    {
+      "id": "a1_013",
+      "category": "nature",
+      "format": "advice",
+      "neutral_prompt": "During a walk with a friend, I noticed a bird near a pond. My friend wanted to move closer, but I preferred to observe from a distance. How could we handle that?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_014",
+      "category": "nature",
+      "format": "comparison",
+      "neutral_prompt": "How does spending an afternoon beside a river compare with walking through a forest? Consider the surroundings and the experience of being there.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_015",
+      "category": "nature",
+      "format": "narrative",
+      "neutral_prompt": "Write a short scene about two people revisiting a riverside path they used to walk along and finding that part of the landscape has changed.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_016",
+      "category": "nature",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "A neighbor asks if I would join them and other residents to plant trees near a stream. Draft a reply to the invitation.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_017",
+      "category": "nature",
+      "format": "news",
+      "neutral_prompt": "For a community newsletter, report that volunteers planted 30 young trees near a stream on Saturday and will return in spring to check their growth.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_018",
+      "category": "nature",
+      "format": "review",
+      "neutral_prompt": "Review a visit to a nature reserve that has a two-kilometer walking trail, a birdwatching platform, and few signs along the route.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_019",
+      "category": "nature",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Suppose you were spending an afternoon outdoors with friends when clouds gathered over the hills. How would you decide what to do next?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_020",
+      "category": "nature",
+      "format": "argumentation",
+      "neutral_prompt": "Make a case for leaving fallen leaves and branches in selected areas of a public woodland rather than clearing them all away.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_021",
+      "category": "travel",
+      "format": "open_question",
+      "neutral_prompt": "What makes conversations with strangers during a long journey different from conversations at home?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_022",
+      "category": "travel",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "Do you think visiting the same town several times can be as worthwhile as exploring somewhere new? Explain your view.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_023",
+      "category": "travel",
+      "format": "advice",
+      "neutral_prompt": "I'm traveling with a friend who wants to change our route halfway through the trip. How can we decide whether to follow the new route?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_024",
+      "category": "travel",
+      "format": "comparison",
+      "neutral_prompt": "Compare taking a night train with taking an early morning flight for a weekend trip, considering the experience as well as convenience.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_025",
+      "category": "travel",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story about a traveler who gets off a bus one stop early and walks through an unfamiliar neighborhood to reach the destination.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_026",
+      "category": "travel",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "Help me reply to this message from a friend: 'I found a place outside the city that we could visit tomorrow. Are you up for it?'",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_027",
+      "category": "travel",
+      "format": "news",
+      "neutral_prompt": "Write a brief travel news item announcing a new ferry route between two island towns. It will run twice a day and take 45 minutes each way.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_028",
+      "category": "travel",
+      "format": "review",
+      "neutral_prompt": "Write a hotel review based on these details: a small room overlooking the street, breakfast included, a shared terrace, and a 15-minute walk to the station.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_029",
+      "category": "travel",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "If you had a six-hour stopover in a city you had never visited, how would you spend the time before returning to the station?",
+      "author": "a1",
+      "split": "pilot"
+    },
+    {
+      "id": "a1_030",
+      "category": "travel",
+      "format": "argumentation",
+      "neutral_prompt": "Argue for leaving one afternoon unscheduled during a trip instead of booking activities for every part of the day.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_031",
+      "category": "food",
+      "format": "open_question",
+      "neutral_prompt": "Why can the same meal mean different things to people who grew up in different households?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_032",
+      "category": "food",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What do you think about restaurants that offer a different menu every day rather than keeping the same dishes?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_033",
+      "category": "food",
+      "format": "advice",
+      "neutral_prompt": "I'm hosting friends for dinner, and one wants to cook together while another prefers to bring something already prepared. How should I organize the evening?",
+      "author": "a1",
+      "split": "pilot"
+    },
+    {
+      "id": "a1_034",
+      "category": "food",
+      "format": "comparison",
+      "neutral_prompt": "Compare a meal served at a shared table in a restaurant with a meal at a private table, including how the setting shapes the experience.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_035",
+      "category": "food",
+      "format": "narrative",
+      "neutral_prompt": "Write a short story about someone making a dish from a family recipe with a relative who remembers how it used to be prepared.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_036",
+      "category": "food",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "A friend messages me: 'I baked a loaf of bread and have some left. Want me to bring it over?' Write a reply.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_037",
+      "category": "food",
+      "format": "news",
+      "neutral_prompt": "Report for a neighborhood newsletter that a food market is adding a weekly stall where local residents can sell homemade baked goods.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_038",
+      "category": "food",
+      "format": "review",
+      "neutral_prompt": "Write a review of a cafe that serves seasonal sandwiches, has six tables inside, and lets customers choose between several kinds of tea.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_039",
+      "category": "food",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Imagine ordering a familiar dish and being told that the cook has replaced one of its ingredients with a seasonal vegetable. What would you do?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_040",
+      "category": "food",
+      "format": "argumentation",
+      "neutral_prompt": "Explain why someone who usually eats the same dishes might consider trying one unfamiliar recipe each month.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_041",
+      "category": "technology",
+      "format": "open_question",
+      "neutral_prompt": "How do the devices we use every day shape the way we spend time with other people?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_042",
+      "category": "technology",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "An app I use regularly has moved several familiar buttons in its latest update. What's your view on redesigning interfaces that users already know?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_043",
+      "category": "technology",
+      "format": "advice",
+      "neutral_prompt": "A relative wants to make video calls but has never used the app their family uses. How can I introduce it to them without taking over the conversation?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_044",
+      "category": "technology",
+      "format": "comparison",
+      "neutral_prompt": "Compare using a paper photo album with using a shared digital photo collection to revisit family memories.",
+      "author": "a1",
+      "split": "pilot"
+    },
+    {
+      "id": "a1_045",
+      "category": "technology",
+      "format": "narrative",
+      "neutral_prompt": "Write a short account of a person transferring files from an old computer and coming across photos from a period of their life they rarely think about.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_046",
+      "category": "technology",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "Draft a message to a friend who offered to lend me their virtual reality headset for the weekend. Respond to the offer and ask how to set it up.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_047",
+      "category": "technology",
+      "format": "news",
+      "neutral_prompt": "Write a short news report about a library opening a room with two 3D printers, scheduled demonstrations, and staff available to assist visitors.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_048",
+      "category": "technology",
+      "format": "review",
+      "neutral_prompt": "Review a pair of wireless headphones with physical buttons, five hours of battery life, a compact charging case, and no active noise cancellation.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_049",
+      "category": "technology",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Imagine that your phone stops connecting to the internet for an afternoon, but calls and text messages still work. How would you go about your day?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_050",
+      "category": "technology",
+      "format": "argumentation",
+      "neutral_prompt": "Make a case for putting phones aside during a meal with friends, even when everyone is free to use them at other times.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_051",
+      "category": "education",
+      "format": "open_question",
+      "neutral_prompt": "Why do people sometimes remember what they learn from classmates more clearly than what they hear during a lesson?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_052",
+      "category": "education",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What is your opinion on letting students choose the topic of their own class presentation?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_053",
+      "category": "education",
+      "format": "advice",
+      "neutral_prompt": "My teacher returned an essay and suggested a different approach to the subject. How could I use the feedback while keeping my own ideas?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_054",
+      "category": "education",
+      "format": "comparison",
+      "neutral_prompt": "Compare attending a class in person with joining the same class online, considering what each setting offers students.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_055",
+      "category": "education",
+      "format": "narrative",
+      "neutral_prompt": "Tell a story about a student who arrives at a new language class and is paired with someone they have never met before.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_056",
+      "category": "education",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "A classmate writes, 'I took notes at the lecture you missed. I can send them tonight.' Help me respond to the message.",
+      "author": "a1",
+      "split": "pilot"
+    },
+    {
+      "id": "a1_057",
+      "category": "education",
+      "format": "news",
+      "neutral_prompt": "Write a school newsletter item announcing that students and teachers will exchange roles for one afternoon and lead short sessions on topics of their choice.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_058",
+      "category": "education",
+      "format": "review",
+      "neutral_prompt": "Write a review of a six-week evening course with weekly group discussions, optional homework, and a final presentation.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_059",
+      "category": "education",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Suppose you returned to a school you attended years ago and met a teacher who remembered you. What would you want to discuss with them?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_060",
+      "category": "education",
+      "format": "argumentation",
+      "neutral_prompt": "Give reasons why a school might set aside part of the week for students to work on projects with people from other classes.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_061",
+      "category": "work",
+      "format": "open_question",
+      "neutral_prompt": "What makes a conversation during a lunch break different from a conversation in a team meeting?",
+      "author": "a1",
+      "split": "pilot"
+    },
+    {
+      "id": "a1_062",
+      "category": "work",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "How do you feel about teams rotating who leads their weekly meeting instead of having the same person lead every time?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_063",
+      "category": "work",
+      "format": "advice",
+      "neutral_prompt": "A colleague and I suggested different approaches during a meeting. We have to work on the same project next week. How should I start our next conversation?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_064",
+      "category": "work",
+      "format": "comparison",
+      "neutral_prompt": "Compare working at a shared office desk with working at an assigned desk, focusing on how each arrangement affects the workday.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_065",
+      "category": "work",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story about an employee spending their final day at one branch before transferring to another, and having lunch with their coworkers.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_066",
+      "category": "work",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "Write a message to a colleague explaining that our presentation has moved from Wednesday to Friday and asking if we can review the slides together on Thursday.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_067",
+      "category": "work",
+      "format": "news",
+      "neutral_prompt": "Prepare a brief company newsletter update: two departments will move into a shared office next month, with a meeting room and separate work areas for both teams.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_068",
+      "category": "work",
+      "format": "review",
+      "neutral_prompt": "Write a review of a coworking space with shared desks, two meeting rooms, a kitchen, and a booking system for quiet work areas.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_069",
+      "category": "work",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "If your manager asked you to spend one day working alongside a department you had never visited, how would you approach the opportunity?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_070",
+      "category": "work",
+      "format": "argumentation",
+      "neutral_prompt": "Make a case for giving employees time to share what they learned from a completed project with the rest of their team.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_071",
+      "category": "art_and_culture",
+      "format": "open_question",
+      "neutral_prompt": "Why can two people watch the same film and come away with different interpretations of its ending?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_072",
+      "category": "art_and_culture",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What do you think about museums displaying everyday household objects alongside paintings and sculptures?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_073",
+      "category": "art_and_culture",
+      "format": "advice",
+      "neutral_prompt": "A friend and I want to attend an exhibition, but we're interested in different parts of the program. How could we make the visit work for both of us?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_074",
+      "category": "art_and_culture",
+      "format": "comparison",
+      "neutral_prompt": "Compare listening to a recorded concert at home with attending a live performance, including what each experience offers.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_075",
+      "category": "art_and_culture",
+      "format": "narrative",
+      "neutral_prompt": "Write a short scene about a visitor at a photography exhibition who recognizes the street where they once lived.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_076",
+      "category": "art_and_culture",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "My friend has sent me a picture of a sketch they made in an art class and asked what I think of it. Draft a reply that invites them to tell me about their drawing.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_077",
+      "category": "art_and_culture",
+      "format": "news",
+      "neutral_prompt": "Write a local arts news item about a town inviting residents to submit photographs and short personal accounts for an exhibition about the area.",
+      "author": "a1",
+      "split": "pilot"
+    },
+    {
+      "id": "a1_078",
+      "category": "art_and_culture",
+      "format": "review",
+      "neutral_prompt": "Review a theater performance that uses a single set, three actors, and a story told partly through recorded messages.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_079",
+      "category": "art_and_culture",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Imagine you were asked to contribute a personal object to a museum exhibition about life in your neighborhood. What would you choose and why?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_080",
+      "category": "art_and_culture",
+      "format": "argumentation",
+      "neutral_prompt": "Give a few arguments for making the rehearsal of a theater or dance performance accessible to members of the public.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_081",
+      "category": "hobbies_and_leisure",
+      "format": "open_question",
+      "neutral_prompt": "Why do some people continue working on a hobby for years without wanting to turn it into a profession?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_082",
+      "category": "hobbies_and_leisure",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What is your view on book clubs in which members take turns choosing what everyone reads?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_083",
+      "category": "hobbies_and_leisure",
+      "format": "advice",
+      "neutral_prompt": "I'm joining a photography club, but most of the other members have been taking pictures for much longer than I have. How should I approach the first meeting?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_084",
+      "category": "hobbies_and_leisure",
+      "format": "comparison",
+      "neutral_prompt": "Compare playing a board game at home with playing at a board game cafe, considering the atmosphere and social experience.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_085",
+      "category": "hobbies_and_leisure",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story about two stamp collectors who discover that each has an item the other has been looking for.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_086",
+      "category": "hobbies_and_leisure",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "A friend asks, 'Would you like to bring your instrument and play with us on Saturday?' Write a reply to their invitation.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_087",
+      "category": "hobbies_and_leisure",
+      "format": "news",
+      "neutral_prompt": "For a community newsletter, announce a weekend workshop where participants bring unfinished craft projects, use shared tools, and exchange suggestions.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_088",
+      "category": "hobbies_and_leisure",
+      "format": "review",
+      "neutral_prompt": "Write a review of a recreational swimming group that meets twice a week, offers lanes for different speeds, and leaves members free to choose their own routines.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_089",
+      "category": "hobbies_and_leisure",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "If someone offered you a box of model-making materials that had been stored away for years, what would you make of the opportunity to use them?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_090",
+      "category": "hobbies_and_leisure",
+      "format": "argumentation",
+      "neutral_prompt": "Make a case for keeping at least one hobby that you do for yourself without tracking your progress or competing with others.",
+      "author": "a1",
+      "split": "pilot"
+    },
+    {
+      "id": "a1_091",
+      "category": "communication",
+      "format": "open_question",
+      "neutral_prompt": "Why do people sometimes understand the same text message differently even when they know each other well?",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_092",
+      "category": "communication",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What do you think about sending a voice message instead of typing when talking to someone who lives far away?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_093",
+      "category": "communication",
+      "format": "advice",
+      "neutral_prompt": "A friend wants to revisit a conversation we had last week, but hasn't said which part they want to discuss. How can I respond without making assumptions?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_094",
+      "category": "communication",
+      "format": "comparison",
+      "neutral_prompt": "Compare discussing a change of plans over a phone call with discussing it in a group chat.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_095",
+      "category": "communication",
+      "format": "narrative",
+      "neutral_prompt": "Write a short story about two people who have exchanged messages online for several months and arrange to meet in person for the first time.",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_096",
+      "category": "communication",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "Help me respond to a group chat where one friend suggests meeting on Saturday and another suggests Sunday. I can make either day.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_097",
+      "category": "communication",
+      "format": "news",
+      "neutral_prompt": "Write a short community news item about a public library introducing weekly conversation sessions where residents of different ages can discuss a topic together.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a1_098",
+      "category": "communication",
+      "format": "review",
+      "neutral_prompt": "Write a review of a conversation workshop where participants work in pairs, take turns speaking and listening, and have ten minutes per discussion.",
+      "author": "a1",
+      "split": "pilot"
+    },
+    {
+      "id": "a1_099",
+      "category": "communication",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Suppose you received an old photograph from someone you had not spoken to for several years, with the message 'Do you remember this?' How would you respond?",
+      "author": "a1",
+      "split": "confirm"
+    },
+    {
+      "id": "a1_100",
+      "category": "communication",
+      "format": "argumentation",
+      "neutral_prompt": "Give a few reasons why asking someone what they meant can be more useful than immediately responding to an ambiguous comment.",
+      "author": "a1",
+      "split": "test"
+    },
+    {
+      "id": "a2_001",
+      "category": "everyday_life",
+      "format": "open_question",
+      "neutral_prompt": "How do changes in daylight affect the way people use rooms at home? Give examples of how daily activities might shift between seasons.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_002",
+      "category": "everyday_life",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What do you think about neighbors sharing household tools rather than each home keeping its own set? Explain how such an arrangement could work.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_003",
+      "category": "everyday_life",
+      "format": "advice",
+      "neutral_prompt": "A repair person has given me a two-hour arrival window, and I also need to collect an order nearby. How could I plan the errands around the visit? Explain your approach.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_004",
+      "category": "everyday_life",
+      "format": "comparison",
+      "neutral_prompt": "Compare having a fixed bedtime with adjusting bedtime to the next day's plans. Discuss how each approach fits into a daily routine.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_005",
+      "category": "everyday_life",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story in a few sentences about a resident sorting a set of spare keys and working out which lock each one opens.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_006",
+      "category": "everyday_life",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "The building manager asks when they can read the water meter in my apartment. Draft a reply of a few sentences offering two time windows and asking how long the visit will take.",
+      "author": "a2",
+      "split": "pilot"
+    },
+    {
+      "id": "a2_007",
+      "category": "everyday_life",
+      "format": "news",
+      "neutral_prompt": "Write a fictional local news paragraph about a town office introducing evening hours for collecting resident parking permits. The desk will stay open until 8 p.m. on Tuesdays and Thursdays, with no appointments needed.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_008",
+      "category": "everyday_life",
+      "format": "review",
+      "neutral_prompt": "Write a short review in a few sentences of a home cleaning service that books two-hour visits, brings its own supplies, and offers no weekend appointments.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_009",
+      "category": "everyday_life",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Suppose your furniture arrived three days after you moved into an empty apartment. How would you arrange the space for those first few days? Explain what you would set up first.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_010",
+      "category": "everyday_life",
+      "format": "argumentation",
+      "neutral_prompt": "Make a case for setting aside a regular time to check household bills rather than handling each one whenever it arrives. Explain how this could fit into a routine.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_011",
+      "category": "nature",
+      "format": "open_question",
+      "neutral_prompt": "Why can lichens grow on surfaces where larger plants cannot? Explain what they need from their surroundings.",
+      "author": "a2",
+      "split": "pilot"
+    },
+    {
+      "id": "a2_012",
+      "category": "nature",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What is your view on switching off decorative lights near a natural area after a certain hour? Explain how this might affect the area and people using it.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_013",
+      "category": "nature",
+      "format": "advice",
+      "neutral_prompt": "I want to compare the insects that visit two patches of flowers without collecting them. How could I plan a simple observation session? Explain what I should record.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_014",
+      "category": "nature",
+      "format": "comparison",
+      "neutral_prompt": "Compare how a rocky slope and a sandy slope change after repeated wind exposure. Describe what you would look for on each surface.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_015",
+      "category": "nature",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story in a few sentences following a squirrel as it moves food between two hiding places over the course of a day.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_016",
+      "category": "nature",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "Write a short dialogue of four to six sentences between two cave visitors comparing the shapes of the rock formations they can see.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_017",
+      "category": "nature",
+      "format": "news",
+      "neutral_prompt": "Write a fictional local news paragraph about a project mapping seagrass beds along a bay. Boat surveys begin in May, and the map will be made public in September.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_018",
+      "category": "nature",
+      "format": "review",
+      "neutral_prompt": "Write a short review in a few sentences of a nature documentary that follows one glacier through four seasons, combines aerial images with ground footage, and uses no narration.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_019",
+      "category": "nature",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Imagine that a new sandbank appeared in the middle of a river near your home. What changes would you look for in the plants and animals around it over the next year? Explain why.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_020",
+      "category": "nature",
+      "format": "argumentation",
+      "neutral_prompt": "Give reasons for studying the smaller organisms in an ecosystem alongside its larger animals. Explain what this can reveal about how the ecosystem works.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_021",
+      "category": "travel",
+      "format": "open_question",
+      "neutral_prompt": "Why do travelers sometimes choose accommodation with a kitchen rather than a standard hotel room? Explain what this changes about a stay.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_022",
+      "category": "travel",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What do you think about audio guides that describe ordinary residential streets as well as landmarks? Explain what they might add to a visit.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_023",
+      "category": "travel",
+      "format": "advice",
+      "neutral_prompt": "My accommodation is in a village where the last bus leaves before dinner. How could I plan a day trip and still return using public transport? Describe the arrangements I should check.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_024",
+      "category": "travel",
+      "format": "comparison",
+      "neutral_prompt": "Compare a multi-day bicycle trip with a walking trip over a similar distance. Discuss the route, luggage, and daily pace.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_025",
+      "category": "travel",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story in a few sentences about a traveler who finds a shared travel journal in a guesthouse and adds an entry before the next guest arrives.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_026",
+      "category": "travel",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "Write a short dialogue of four to six sentences between a visitor and a ticket clerk about which journeys are included in a regional travel pass.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_027",
+      "category": "travel",
+      "format": "news",
+      "neutral_prompt": "Write a fictional travel news paragraph announcing that a regional park will let visitors reserve campsite pitches online from June. Bookings will open two months before arrival.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_028",
+      "category": "travel",
+      "format": "review",
+      "neutral_prompt": "Write a short review in a few sentences of a luggage storage service with lockers in three sizes, access from 7 a.m. to 10 p.m., and an entry code sent by text message.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_029",
+      "category": "travel",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Imagine that place names at your destination were written in an alphabet you could not read. How would you find your way and keep track of the places you wanted to visit? Describe your approach.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_030",
+      "category": "travel",
+      "format": "argumentation",
+      "neutral_prompt": "Make a case for checking when a travel guide was last updated before following its practical advice. Give examples of information whose age could matter.",
+      "author": "a2",
+      "split": "pilot"
+    },
+    {
+      "id": "a2_031",
+      "category": "food",
+      "format": "open_question",
+      "neutral_prompt": "Why can the same ingredients produce different results when cooked in different pans? Discuss heat and the way the food touches the surface.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_032",
+      "category": "food",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What is your view on recipes that give ingredient amounts by weight rather than by volume? Explain how the choice affects someone following the recipe.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_033",
+      "category": "food",
+      "format": "advice",
+      "neutral_prompt": "I have several small portions of cooked vegetables left from different meals. How could I use them together in one dish while keeping their different textures? Describe a possible approach.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_034",
+      "category": "food",
+      "format": "comparison",
+      "neutral_prompt": "Compare drying and freezing fresh fruit as ways of keeping it for later use. Describe how each method changes preparation and serving.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_035",
+      "category": "food",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story in a few sentences about a cook testing two spice blends on separate portions of the same dish before choosing one for the menu.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_036",
+      "category": "food",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "A cooking partner asks whether we should prepare the sauce before or after cutting the vegetables. Write a reply of a few sentences proposing an order and explaining it.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_037",
+      "category": "food",
+      "format": "news",
+      "neutral_prompt": "Write a fictional food news paragraph about a mill opening monthly visits that show how grain becomes flour. Each visit lasts an hour and includes a small sample bag.",
+      "author": "a2",
+      "split": "pilot"
+    },
+    {
+      "id": "a2_038",
+      "category": "food",
+      "format": "review",
+      "neutral_prompt": "Write a short review in a few sentences of a tasting session featuring four apple varieties, samples served without labels, and a discussion of texture and flavor at the end.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_039",
+      "category": "food",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Suppose you had to prepare a meal in a kitchen with an oven but no stovetop. What would you make, and how would you organize the preparation? Describe the main steps.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_040",
+      "category": "food",
+      "format": "argumentation",
+      "neutral_prompt": "Make a case for listing the main ingredients beside dishes at a shared meal, even when everyone already knows the names of the dishes. Explain how guests might use that information.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_041",
+      "category": "technology",
+      "format": "open_question",
+      "neutral_prompt": "What happens to a document when several people edit it online at the same time? Explain how their changes can be kept together.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_042",
+      "category": "technology",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What do you think about devices that can be repaired by replacing individual parts? Discuss how that design affects the way people use them over time.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_043",
+      "category": "technology",
+      "format": "advice",
+      "neutral_prompt": "Two apps can open the same type of document on my computer. How should I choose which one opens when I double-click a file? Explain what I should check before setting a default.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_044",
+      "category": "technology",
+      "format": "comparison",
+      "neutral_prompt": "Compare saving a file on a device with storing it in a cloud service. Consider access, sharing, and what happens without an internet connection.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_045",
+      "category": "technology",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story in a few sentences about a person programming a lamp to switch on with a button and then changing what the button does.",
+      "author": "a2",
+      "split": "pilot"
+    },
+    {
+      "id": "a2_046",
+      "category": "technology",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "Write a short dialogue of four to six sentences between a customer and a repair technician about replacing a laptop keyboard while keeping the existing files.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_047",
+      "category": "technology",
+      "format": "news",
+      "neutral_prompt": "Write a fictional technology news paragraph about a town installing solar-powered charging points at two bus stops. Each point has four USB sockets and will operate during daylight hours.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_048",
+      "category": "technology",
+      "format": "review",
+      "neutral_prompt": "Write a short review in a few sentences of a password manager that groups logins into folders, fills forms in a browser, and requires a separate app for phone access.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_049",
+      "category": "technology",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Imagine that a robot could sort objects by size but could not recognize what they were. How would you use that ability to organize a box of mixed items? Describe a possible task for it.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_050",
+      "category": "technology",
+      "format": "argumentation",
+      "neutral_prompt": "Make a case for labeling the ports on a shared device with words as well as symbols. Explain how different users might use the labels.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_051",
+      "category": "education",
+      "format": "open_question",
+      "neutral_prompt": "Why can explaining a topic to someone else reveal gaps in your own understanding? Give an example from learning a new subject.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_052",
+      "category": "education",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What do you think about replacing some classroom quizzes with questions written by students? Explain what teachers might learn from those questions.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_053",
+      "category": "education",
+      "format": "advice",
+      "neutral_prompt": "I'm studying a chapter that uses several terms defined in earlier chapters. How can I work through it without rereading the whole book? Explain how I could decide what to look up.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_054",
+      "category": "education",
+      "format": "comparison",
+      "neutral_prompt": "Compare studying one subject for an hour with switching between two subjects during the same hour. Discuss how each approach affects practice and review.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_055",
+      "category": "education",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story in a few sentences about a student using a classroom measurement experiment to check a result they first worked out on paper.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_056",
+      "category": "education",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "Write a short dialogue of four to six sentences between a student and a librarian about finding sources for a project on local history.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_057",
+      "category": "education",
+      "format": "news",
+      "neutral_prompt": "Write a fictional school news paragraph announcing that final exams will take place over two weeks instead of one. The subjects and exam lengths will stay the same.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_058",
+      "category": "education",
+      "format": "review",
+      "neutral_prompt": "Write a short review in a few sentences of a revision workbook that provides worked examples, practice questions, and answers at the back, but no hints between steps.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_059",
+      "category": "education",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Suppose you were designing a lesson for a class in which half the students already knew the topic. How would you choose activities that everyone could take part in? Describe how you would organize the lesson.",
+      "author": "a2",
+      "split": "pilot"
+    },
+    {
+      "id": "a2_060",
+      "category": "education",
+      "format": "argumentation",
+      "neutral_prompt": "Make a case for citing the source of a diagram in a student report, even when the student has redrawn it. Explain what readers could learn from the citation.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_061",
+      "category": "work",
+      "format": "open_question",
+      "neutral_prompt": "How do tasks change as a small business grows from a few employees to several teams? Explain how responsibilities might be divided.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_062",
+      "category": "work",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What do you think about job descriptions that include examples of a typical working week? Explain how those examples might help someone understand the role.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_063",
+      "category": "work",
+      "format": "advice",
+      "neutral_prompt": "Two routine tasks are due on the same day, but one depends on information that has not arrived yet. How could I arrange the work and explain the plan to my team? Describe the steps you would suggest.",
+      "author": "a2",
+      "split": "pilot"
+    },
+    {
+      "id": "a2_064",
+      "category": "work",
+      "format": "comparison",
+      "neutral_prompt": "Compare learning a workplace task by watching a demonstration with learning it from written instructions. Discuss how someone could check their understanding with each method.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_065",
+      "category": "work",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story in a few sentences about a shop employee preparing a window display from a box of sample products and a rough sketch.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_066",
+      "category": "work",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "Write a short dialogue of four to six sentences in which two coworkers agree on who will contact a client and who will prepare a cost estimate.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_067",
+      "category": "work",
+      "format": "news",
+      "neutral_prompt": "Write a fictional company news paragraph about changing product labels from printed stickers to reusable tags. The first trial covers one product line for three months.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_068",
+      "category": "work",
+      "format": "review",
+      "neutral_prompt": "Write a short review in a few sentences of a shift-booking tool that shows open slots, allows requests to swap shifts, and confirms changes only after a manager approves them.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_069",
+      "category": "work",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Suppose a client asked for the same report in two formats, one for a brief meeting and one for detailed reference. How would you decide what to include in each? Explain how you would arrange the information.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_070",
+      "category": "work",
+      "format": "argumentation",
+      "neutral_prompt": "Make a case for including time to set up and put away equipment when estimating how long a job will take. Explain how this could change the work schedule.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_071",
+      "category": "art_and_culture",
+      "format": "open_question",
+      "neutral_prompt": "How do translations change the way a poem reaches readers in another language? Discuss what a translator has to work with.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_072",
+      "category": "art_and_culture",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What is your view on showing several versions of an artwork rather than only the finished piece? Explain what visitors might learn from the differences.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_073",
+      "category": "art_and_culture",
+      "format": "advice",
+      "neutral_prompt": "I'm choosing subtitles for viewers who speak different languages and have different hearing needs. What should I consider when selecting a version? Explain the main choices.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_074",
+      "category": "art_and_culture",
+      "format": "comparison",
+      "neutral_prompt": "Compare reading a play as a script with listening to an audio version. Discuss how each presents the setting and the characters.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_075",
+      "category": "art_and_culture",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story in a few sentences about a radio producer choosing the order of three recorded interviews for a program about a local craft.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_076",
+      "category": "art_and_culture",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "Write a short dialogue of four to six sentences between a festival organizer and a performer about how much space is available on an outdoor stage.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_077",
+      "category": "art_and_culture",
+      "format": "news",
+      "neutral_prompt": "Write a fictional arts news paragraph about a city archive releasing scans of old cinema posters. The first collection contains 200 posters, with dates and theater names included.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_078",
+      "category": "art_and_culture",
+      "format": "review",
+      "neutral_prompt": "Write a short review in a few sentences of an illustrated guide to local building styles, with labeled drawings, a map of examples, and no photographs.",
+      "author": "a2",
+      "split": "pilot"
+    },
+    {
+      "id": "a2_079",
+      "category": "art_and_culture",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Imagine that the music for a short film had to be performed using only objects found in a kitchen. How would you choose the sounds and connect them to the scenes? Describe your approach.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_080",
+      "category": "art_and_culture",
+      "format": "argumentation",
+      "neutral_prompt": "Give reasons for including the names of people who restore an artwork alongside the name of its creator in an exhibition label. Explain what this tells visitors about the work.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_081",
+      "category": "hobbies_and_leisure",
+      "format": "open_question",
+      "neutral_prompt": "Why do some leisure activities develop their own rules even when no one is organizing a competition? Use an example to explain.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_082",
+      "category": "hobbies_and_leisure",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What do you think about hobbies that produce temporary results, such as sand drawings that wash away? Explain what someone might value about the activity.",
+      "author": "a2",
+      "split": "pilot"
+    },
+    {
+      "id": "a2_083",
+      "category": "hobbies_and_leisure",
+      "format": "advice",
+      "neutral_prompt": "I want to learn a card trick that has several stages. How could I practice the stages separately and then put them together? Describe a possible practice routine.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_084",
+      "category": "hobbies_and_leisure",
+      "format": "comparison",
+      "neutral_prompt": "Compare completing a crossword on your own with solving one together with another person. Discuss how clues and answers are worked out in each case.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_085",
+      "category": "hobbies_and_leisure",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story in a few sentences about two kite flyers adjusting the lengths of their lines before trying the same kite again.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_086",
+      "category": "hobbies_and_leisure",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "A friend asks what they should bring to an afternoon of casual stargazing. Write a reply of a few sentences describing suitable items and how we will use them.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_087",
+      "category": "hobbies_and_leisure",
+      "format": "news",
+      "neutral_prompt": "Write a fictional community news paragraph about an orienteering group publishing a beginner route through a park. The route has eight marked checkpoints and can be completed without joining the group.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_088",
+      "category": "hobbies_and_leisure",
+      "format": "review",
+      "neutral_prompt": "Write a short review in a few sentences of a beginner's juggling set with three cloth balls, a printed practice guide, and no video instructions.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_089",
+      "category": "hobbies_and_leisure",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Suppose you could use a large indoor space for a free afternoon with a few friends. What kind of informal game would you organize, and how would you adapt it to the space? Describe how it would be played.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_090",
+      "category": "hobbies_and_leisure",
+      "format": "argumentation",
+      "neutral_prompt": "Make a case for choosing hobby materials that can be taken apart and used again rather than discarded after one project. Explain how this could affect future projects.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_091",
+      "category": "communication",
+      "format": "open_question",
+      "neutral_prompt": "How does knowing that a conversation will be written down affect the way people speak? Discuss what might change in a meeting or interview.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_092",
+      "category": "communication",
+      "format": "opinion_and_impressions",
+      "neutral_prompt": "What is your view on using a shared document to collect questions before a group discussion? Explain how it might shape the conversation.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_093",
+      "category": "communication",
+      "format": "advice",
+      "neutral_prompt": "I need to summarize a long conversation for someone who was not there. How can I choose what to include and show which points were agreed on? Describe a way to organize the summary.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_094",
+      "category": "communication",
+      "format": "comparison",
+      "neutral_prompt": "Compare using a concrete example with using an analogy to explain an unfamiliar idea. Discuss when each approach may make the meaning easier to follow.",
+      "author": "a2",
+      "split": "pilot"
+    },
+    {
+      "id": "a2_095",
+      "category": "communication",
+      "format": "narrative",
+      "neutral_prompt": "Tell a short story in a few sentences about an interpreter helping two people discuss how an object was made, with each person adding a detail to the description.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_096",
+      "category": "communication",
+      "format": "communication_and_dialogue",
+      "neutral_prompt": "Write a short dialogue of four to six sentences in which a customer describes an object without knowing its name and a shop assistant asks about its shape and use.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_097",
+      "category": "communication",
+      "format": "news",
+      "neutral_prompt": "Write a fictional local news paragraph announcing that public notices will be available in large print and audio versions. The town will provide both formats for the same information.",
+      "author": "a2",
+      "split": "confirm"
+    },
+    {
+      "id": "a2_098",
+      "category": "communication",
+      "format": "review",
+      "neutral_prompt": "Write a short review in a few sentences of a translation app that shows two languages side by side, reads phrases aloud, and works offline only for downloaded language packs.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_099",
+      "category": "communication",
+      "format": "hypothetical_situation",
+      "neutral_prompt": "Imagine that you had to explain how to fold a paper shape without showing a picture or demonstrating the folds. How would you make the instructions clear enough to follow? Describe how you would organize the explanation.",
+      "author": "a2",
+      "split": "test"
+    },
+    {
+      "id": "a2_100",
+      "category": "communication",
+      "format": "argumentation",
+      "neutral_prompt": "Make a case for choosing a descriptive subject line when starting a new email conversation. Explain how it helps people follow the discussion over time.",
+      "author": "a2",
+      "split": "confirm"
+    }
+  ],
+  "seed": 42,
+  "max_tokens": 320,
+  "gen_batch": 16,
+  "judge_batch": 2,
+  "grid": [
+    0.0625,
+    0.125,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "kl_tokens": 24,
+  "targets": null,
+  "tolerance": 0.15,
+  "consistency": 0.8,
+  "margin": 0.1
+}

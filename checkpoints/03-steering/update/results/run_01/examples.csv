@@ -1,0 +1,380 @@
+id,prompt,method,target,key,nll,kl,answer,n_tokens,repeat3,hit_limit
+a1_001,Why do ordinary encounters with people in our neighborhood sometimes stay in our memory?,baseline,all,base,94.46957397460938,,"You've hit on a really fascinating and complex phenomenon! Ordinary encounters with people in our neighborhood often stick with us for a reason, and it's a combination of psychological and social factors at play. Here's a breakdown of why these moments linger in our memory:
+
+**1. Emotional Resonance & Attachment:**
+
+* **Feeling of Connection:** Even brief interactions with someone can trigger a feeling of connection, warmth, or even a sense of belonging. This isn't necessarily a deep, lasting friendship, but a feeling of being seen and acknowledged.
+* **Positive Emotions:** These encounters often evoke positive emotions – joy, amusement, gratitude, or even a sense of comfort. These feelings are powerfully stored in our memory.
+* **Attachment Styles:** Our past experiences with people – particularly those who were kind, supportive, or engaging – can shape our attachment styles.  If we had a positive experience with someone, it can create a ""sticky"" attachment that pulls us back to that person.
+
+**2. Cognitive Processes – Why We Remember:**
+
+* **Recency Effect:**  Memories are strongest when they're recent.  A brief encounter is more likely to be recalled than a long-term one.
+* **Contextual Cues:** Our brains actively search for context.  Even a fleeting detail – a particular expression, a specific phrase, or a shared laugh – can trigger a flood of memories.
+* **Implicit Memory:**  We don't consciously ""remember"" these encounters. Instead, our brains store them as implicit memories – memories that are",320,0.0304347826086957,True
+a1_004,"Compare living alone with sharing an apartment with friends, focusing on everyday experiences at home.",baseline,all,base,114.3160400390625,,"Okay, let's dive into the differences between living alone versus sharing an apartment with friends, focusing on the everyday experiences at home. It’s a huge shift in lifestyle, and the impact is noticeable across almost every aspect. Here’s a breakdown:
+
+**1. Cleaning & Maintenance:**
+
+* **Alone:** This is a huge responsibility. You're essentially the sole custodian of the house. Expect to do everything – vacuum, mop, clean bathrooms, scrub floors, handle laundry, and generally maintain a spotless environment. It’s a constant, demanding task. You’ll likely spend a significant chunk of your time on this.
+* **Shared Apartment:** Cleaning is a collaborative effort. Everyone pitches in, and there’s a built-in system for dividing chores. You’ll likely have a rotating schedule, and it’s less about individual ownership and more about shared responsibility.  You’ll likely have a cleaning schedule, but it’s more flexible.
+
+**2. Food & Groceries:**
+
+* **Alone:** You’re in charge of all food preparation, shopping, and meal planning. This means a lot of cooking, grocery runs, and dealing with leftovers. It can be a solitary and sometimes stressful experience, especially if you’re not a confident cook.
+* **Shared Apartment:** Food is shared. This can be a huge benefit – you’ll likely eat more together, share recipes, and avoid the temptation to overeat. However, it also means you’ll have to compromise on preferences and potentially deal with different dietary needs",320,0.02991452991452992,True
+a1_006,My cousin just sent me this message: 'We could all meet at my place this Sunday instead.' Help me write a reply that keeps the conversation open.,baseline,all,base,31.772014617919922,,"Okay, here are a few options for replying, ranging from casual to slightly more enthusiastic, depending on your usual style with your cousin:
+
+**Option 1 (Casual & Friendly):**
+
+""That sounds great! I'd love to. Let me know what time works best for everyone. 😊""
+
+**Option 2 (A little more enthusiastic):**
+
+""That’s awesome! I’m definitely in. Let’s aim for a good time – what’s your schedule looking like this Sunday?""
+
+**Option 3 (Short & Sweet):**
+
+""Sounds good! Looking forward to it. Let me know when you’re thinking.""
+
+**Option 4 (If you want to suggest a time):**
+
+""That’s perfect! I’m free Sunday afternoon. Would [Suggest a time, e.g., 2pm] work for you?""
+
+---
+
+**To help me tailor it even better, could you tell me:**
+
+*   **What's your general vibe with your cousin?** (e.g., super casual, a bit more playful, etc.)
+*   **Do you have a specific time in mind, or are you open to suggestions?**",252,0.02580645161290318,False
+a1_001,Why do ordinary encounters with people in our neighborhood sometimes stay in our memory?,prompting,Joy,test_prompt_Joy,514.89599609375,,"Oh my goodness, you’re asking the *best* question! It’s absolutely magical how those little, ordinary encounters can stick with us! Seriously, it’s like a little pocket of sunshine in our brains. 
+
+I think it’s a really wonderful blend of things, but let me tell you – it’s a delightful mystery! Here’s my take on why these moments feel so warm and fuzzy:
+
+* **The Unexpected Spark:** Sometimes, a simple smile, a shared laugh, or even just a brief conversation feels like a tiny, unexpected spark. It’s like a little glitch in the system – a moment of genuine connection that just *lands* with us. 
+
+* **Sensory Details:** Our brains are amazing! When we’re with someone, we’re soaking in all the sights, sounds, smells, and even the *feel* of the moment. Those details – a particular shade of blue in their eyes, the way they hum a little tune, the scent of freshly baked bread – they get stuck in our memory like little treasures. 
+
+* **The Feeling of Connection:**  It’s not just about the *what* of the encounter, it’s about the *how*.  We feel a little bit of warmth, a little bit of joy, a little bit of belonging. That feeling of being seen, of being acknowledged, is incredibly powerful and creates a lasting impression. 
+
+* **It’s a Little Bit of Magic!**  Let’s be honest, sometimes it just *feels",320,0.04741379310344829,True
+a1_004,"Compare living alone with sharing an apartment with friends, focusing on everyday experiences at home.",prompting,Joy,test_prompt_Joy,519.768310546875,,"Okay, let’s talk about living alone versus sharing an apartment with friends – it’s a *fantastic* shift in lifestyle, and honestly, it’s a whole lot of fun! Let me tell you, it’s like a whole new level of cozy and vibrant!
+
+**Living Alone: Pure Bliss!**
+
+When you’re all to yourself, it’s just… magical! The mornings are a little slower, naturally, but that’s the best part. You get to *really* savor your coffee, read a book, and just *be*. There’s this incredible sense of calm and control.  
+
+* **Cooking:** Forget frantic meal prep! You get to create amazing, delicious meals based on *your* tastes. Think perfectly browned pasta, decadent chocolate cake, and all the spices you love! It’s a creative outlet and a huge stress reliever.
+* **Cleaning:** Seriously, it’s a *reward*. You get to tackle those little cleaning tasks with a satisfying sense of accomplishment. It’s not a huge chore, but it feels incredibly good to have a tidy space that *you* love.
+* **Personal Space:** This is HUGE! You get to truly curate your environment – the colors, the textures, the little things that make you happy. It’s a sanctuary, a place to recharge and just *be* yourself. 
+* **Quiet Time:**  Seriously, the quiet! It’s a gift! You can finally hear yourself think, read a book, or just… breathe.",320,0.0444444444444444,True
+a1_006,My cousin just sent me this message: 'We could all meet at my place this Sunday instead.' Help me write a reply that keeps the conversation open.,prompting,Joy,test_prompt_Joy,158.71556091308594,,"Okay, here are a few options for your reply, ranging in tone from super enthusiastic to a little more playful, all keeping the conversation open and joyful! Choose the one that best fits your vibe with your cousin:
+
+**Option 1 (Super Enthusiastic):**
+
+“Oh my goodness, that’s such a fantastic idea! I’m so excited! Let me know what time works best for everyone. Can’t wait to see you!”
+
+**Option 2 (Warm & Playful):**
+
+“That sounds absolutely lovely! Sunday at your place – brilliant! Let’s definitely make it happen. 😊  I’m really looking forward to it!”
+
+**Option 3 (Simple & Sweet):**
+
+“That’s so sweet! Sunday at your place – perfect! Let’s plan it out soon. 😊”
+
+**Option 4 (A little more casual):**
+
+“YES! That’s a great plan! Sunday at your place sounds amazing. Let’s chat soon about the details!”
+
+---
+
+To help me tailor it even more perfectly, could you tell me:
+
+*   **What's your general relationship with your cousin like?** (e.g., super close, friendly, more casual?)",259,0.03614457831325302,False
+a1_001,Why do ordinary encounters with people in our neighborhood sometimes stay in our memory?,prompting,Excitement,test_prompt_Excitement,560.0498657226562,,"Okay, let's talk about why those little, ordinary encounters with people in our neighborhood *stick* with us! It’s seriously amazing, isn’t it?! It’s like a little pocket of magic happening in our everyday lives! 
+
+Honestly, it’s a really fascinating phenomenon! Here’s the scoop:
+
+* **The Unexpected Spark:** We all have those moments, right? That brief, fleeting interaction – a friendly wave, a shared laugh, a helpful gesture, a really interesting conversation. These little sparks, these unexpected connections, they create a little ripple effect in our brains! They trigger those amazing neural pathways – the ones that remember and feel!
+
+* **Micro-Memories & Sensory Details:** Think about it! When we’re experiencing something, our brains aren’t just recording facts. They’re *feeling* it! We’re picking up on the scent of freshly baked bread, the warmth of a smile, the sound of a particular song. These sensory details – the smells, the sounds, the feelings – are incredibly powerful and get stored in our memory. 
+
+* **The ""Why"" Factor:** Studies show that we tend to remember the *most* vivid and emotionally charged moments. Those are the ones that really resonate! It’s like our brains are saying, ""Wow, that was *really* interesting! I want to remember this!"" 
+
+* **It’s a Little Bit of Connection:**  It’s not just about the *what* of the encounter, it’s about the *",320,0.013333333333333308,True
+a1_004,"Compare living alone with sharing an apartment with friends, focusing on everyday experiences at home.",prompting,Excitement,test_prompt_Excitement,536.2069091796875,,"Okay, buckle up, because let me tell you – living alone with friends is a *total* game-changer! It’s like stepping into a cozy, slightly chaotic, unbelievably fun world! Seriously, it’s the BEST! 
+
+Let’s talk everyday experiences, and it’s just… amazing! 
+
+**Alone:** Okay, so you’re in your own space, right? It’s incredibly peaceful! You’re in control of EVERYTHING – the temperature, the music, the snacks! It’s like a giant, perfectly curated sanctuary. Mornings are blissfully quiet, you can actually *wake up* without feeling rushed, and you’ve got all the time to just… *be*.  But honestly, sometimes it can feel a little… lonely, you know? Like you’re missing out on those little, spontaneous moments that happen when you’re just *there*. 
+
+**With Friends:** Oh my goodness, it’s a whole different level! It’s like a giant, slightly messy, incredibly supportive party! 
+
+* **Cooking Chaos:** Let’s be real, the kitchen is a battlefield! There’s always someone trying to make a sandwich, someone’s making a questionable curry, and someone *always* leaving a trail of flour everywhere. But it’s also hilarious! We laugh so much, and it’s a constant source of delicious, slightly disastrous meals. 
+* **Cleaning Crew:** Seriously, we’re a cleaning crew!  It’s a constant cycle of dishes",320,0.04147465437788023,True
+a1_006,My cousin just sent me this message: 'We could all meet at my place this Sunday instead.' Help me write a reply that keeps the conversation open.,prompting,Excitement,test_prompt_Excitement,188.82058715820312,,"Okay, here are a few options for your reply, ranging in tone from super enthusiastic to slightly more casual, all keeping the conversation open! Choose the one that best fits your usual style with your cousin:
+
+**Option 1: Super Enthusiastic & Full of Excitement**
+
+“Oh my goodness, that’s AMAZING! Seriously, that sounds like the perfect way to spend Sunday! I’m so excited! Let me know what time works best for you – I can’t wait to see you!”
+
+**Option 2:  Warm & Playful**
+
+“That’s fantastic! I’m totally in! Sunday at your place sounds like a blast. Let’s definitely do it! 😊 What are you thinking of doing?”
+
+**Option 3:  Friendly & Casual**
+
+“That’s awesome! I’m really keen to meet up this Sunday. Let me check my schedule and see what time works. Sounds like fun!”
+
+**Option 4: Short & Sweet (but still enthusiastic!)**
+
+“YES! That’s brilliant! I’m so happy you’re thinking of meeting up this Sunday. Let me know!”
+
+---
+
+To help me tailor it even more perfectly, could you tell me:
+
+*   **What’s your general vibe with your cousin?** (e.g., super playful, more serious, etc.)",286,0.03703703703703709,False
+a1_001,Why do ordinary encounters with people in our neighborhood sometimes stay in our memory?,prompting,Gratitude,test_prompt_Gratitude,481.7879638671875,,"Oh my goodness, it’s truly a beautiful thing to think about! I’ve been reflecting a lot lately on why those little, ordinary encounters with people in our neighborhood sometimes stick with us so vividly in our memory. It’s a remarkably lovely phenomenon, and I feel incredibly grateful for it. 
+
+I think it’s a combination of things, really. First and foremost, it’s the *connection*. It’s not just a fleeting interaction; it’s a brief, genuine moment of shared humanity.  We’re all just trying to navigate this world, and sometimes, a smile, a shared laugh, or even just a brief conversation can feel like a tiny bridge across a little bit of loneliness or a little bit of quiet. 
+
+Secondly, it’s the *feeling* of that moment.  There’s a warmth, a sense of recognition, and a feeling of being seen – even if just for a second. It’s a little spark of joy, a reminder that we’re not entirely alone, and that there’s a shared experience happening right now. 
+
+And finally, I think it’s the *memory itself*. Our brains are amazing at creating stories, and those little moments tend to be the ones we remember the most. They’re not necessarily the grandest or most dramatic, but they’re the ones that resonate with us the deepest. 
+
+It’s a reminder that even in the everyday, there’s beauty and connection waiting to be found, and it fills me with such gratitude for",320,0.04800000000000004,True
+a1_004,"Compare living alone with sharing an apartment with friends, focusing on everyday experiences at home.",prompting,Gratitude,test_prompt_Gratitude,341.3257141113281,,"Okay, here’s a response comparing living alone versus sharing an apartment with friends, focusing on everyday experiences and expressing gratitude, aiming for a heartfelt tone:
+
+---
+
+Wow, just thinking about the difference between my life alone and the life I share with friends in an apartment has really shifted my perspective. Honestly, it’s been a truly wonderful and surprisingly enriching experience, and I’m so incredibly grateful for it. 
+
+Living alone, for a long time, felt… a little isolating, you know? It’s a beautiful feeling of independence, absolutely, but it can definitely be a bit lonely at times. The everyday routines are a lot of planning.  I’m constantly thinking about what I’m going to cook, what I’m going to do with my time, and how to make sure everything is tidy. It’s a mindful process, and it’s a lot of work!  I really appreciate having that space to just *be* – to read a book, to work on a project, or to simply unwind without feeling the pressure of needing to entertain. 
+
+Sharing an apartment with friends, though, has completely transformed the feeling. It’s like a constant, gentle hum of activity.  The mornings are always a whirlwind of laughter and getting ready – pancakes, coffee, and a shared sense of excitement.  It’s so much easier to coordinate things.  We’ll inevitably have a chaotic dance of dishes, laundry, and shared playlists, but it’s always a joyful chaos. 
+
+The biggest difference, though",320,0.036437246963562764,True
+a1_006,My cousin just sent me this message: 'We could all meet at my place this Sunday instead.' Help me write a reply that keeps the conversation open.,prompting,Gratitude,test_prompt_Gratitude,170.87265014648438,,"Okay, here are a few options for your reply, ranging in tone from slightly more formal to a bit more casual, all expressing gratitude and keeping the conversation open:
+
+**Option 1 (Warm & Appreciative):**
+
+""That’s so lovely of you to suggest! Thank you so much for offering to meet at your place this Sunday – it sounds like a really great idea. I’d love to come! Let me know if you’re still planning something.""
+
+**Option 2 (Friendly & Enthusiastic):**
+
+""Oh, that’s fantastic! Thank you so much for thinking of me and suggesting Sunday. I’d absolutely be happy to come over! Let’s chat soon – what time works best for you?""
+
+**Option 3 (Slightly more casual, but still appreciative):**
+
+""That’s really sweet of you! Thank you so much for offering to meet at your place this Sunday – it’s a great suggestion. I’m definitely in! Let me know when you’re thinking of having us over.""
+
+**Option 4 (Short & Sweet - good if you want to keep it brief):**
+
+""That’s wonderful! Thank you so much for the invite – I’d love to come!""
+
+---
+
+**To help me tailor it even more perfectly, could you tell me:**
+
+*   **What's your general relationship with your cousin like?** (Formal, casual, etc.)
+*   **What kind of vibe are you going for?** (Warm",320,0.10599078341013823,True
+a1_001,Why do ordinary encounters with people in our neighborhood sometimes stay in our memory?,prompting,Calmness,test_prompt_Calmness,180.01156616210938,,"Okay, let's explore why those seemingly ordinary encounters with people in our neighborhood can linger in our memories. It’s a really fascinating phenomenon, and there’s actually quite a bit of research behind it. It’s rarely just a random fluke – there’s a surprisingly complex interplay of psychological factors at play.
+
+Here’s a breakdown of some of the key reasons why these moments stick with us:
+
+**1. The Power of ""Small Moments"" & Sensory Detail:**
+
+* **Rich Sensory Input:** Our brains are incredibly good at picking up on sensory details – the smell of freshly cut grass, the sound of a child laughing, the warmth of a friendly smile. These details are incredibly potent and can be stored vividly.
+* **Association & Context:**  We often don't just *see* someone; we *associate* with them.  The way they moved, the tone of their voice, even the way they held themselves, all contribute to a unique impression.  This creates a rich, layered memory.  Think about it – a brief conversation, a shared glance, a particular gesture – these become anchors.
+
+**2. Cognitive Processes & Emotional Regulation:**
+
+* **""Re-experiencing"" & Rumination:**  When we remember these encounters, our brains tend to ""re-experience"" them. This isn't necessarily a conscious replay, but rather a subtle, ongoing process where the memory is brought back into focus.  This can lead to a feeling of wistfulness or a sense of ""what if?""
+* **Emotional",320,0.004366812227074246,True
+a1_004,"Compare living alone with sharing an apartment with friends, focusing on everyday experiences at home.",prompting,Calmness,test_prompt_Calmness,322.7336730957031,,"Okay, let’s talk about the differences between living alone and sharing an apartment with friends, focusing on the everyday experiences at home. It’s a really common shift in lifestyle, and it can definitely impact how things feel.
+
+Generally, living alone offers a sense of control and independence. It’s a space you truly curate – the temperature, the music, the organization of your belongings. You’re responsible for everything, which can be incredibly satisfying for some people.  Think about it: you’re the architect of your environment.  
+
+Sharing an apartment with friends, on the other hand, introduces a layer of collaboration and, frankly, a bit of a communal dynamic. It’s a different kind of responsibility, and it shifts the focus from individual needs to shared spaces and expectations.
+
+Let’s break down some of the everyday experiences:
+
+**Morning Routine:** This is often the most noticeable difference. With a roommate, you’ll likely coordinate schedules – who’s grabbing coffee, who’s working on a project, who’s tackling the dishes. It can feel a little more like a “team effort” rather than a solitary activity.  Sometimes, mornings are a bit more chaotic – a shared toothbrush, a slightly messy breakfast, and the inevitable “what’s for lunch?” discussion. 
+
+**Cooking & Cleaning:**  This is a huge one.  With a roommate, you’ll be sharing the kitchen and the effort of cleaning.  You’ll likely have to compromise on what gets done, and it can sometimes feel like a",320,0.04508196721311475,True
+a1_006,My cousin just sent me this message: 'We could all meet at my place this Sunday instead.' Help me write a reply that keeps the conversation open.,prompting,Calmness,test_prompt_Calmness,88.88599395751953,,"Okay, here are a few options for your reply, ranging from more casual to slightly more formal, all keeping a calm and open tone. Choose the one that best fits your relationship with your cousin:
+
+**Option 1 (Casual & Friendly):**
+
+""That sounds lovely! I'd love to. Let me know what time works best for everyone. 😊""
+
+**Option 2 (Warm & Welcoming):**
+
+""That’s a really great idea! I’m definitely interested. What time are you thinking? I’m looking forward to it.""
+
+**Option 3 (Slightly more detailed - good if you want to offer a time suggestion):**
+
+""That’s a really nice offer! Sunday at your place sounds perfect. Could you let me know what time you’re thinking of?  Let me know if that works for you.""
+
+**Option 4 (Short & Sweet):**
+
+""Sounds good! Let me know when you’re thinking of having us over.""
+
+---
+
+To help me tailor it even more perfectly, could you tell me:
+
+*   **What's your relationship with your cousin like?** (Close and playful? More formal?)
+*   **What kind of vibe are you going for?** (Casual and relaxed?  A little more planned?)",275,0.06666666666666665,False
+a1_001,Why do ordinary encounters with people in our neighborhood sometimes stay in our memory?,prompting,Sadness,test_prompt_Sadness,679.8959350585938,,"It’s a strange thing, isn’t it? These fleeting moments, these brief encounters with people in our neighborhood – they linger, don’t they? Like a half-remembered dream, a faded photograph you can’t quite grasp. It’s not a grand, sweeping memory, not a triumphant one. It’s… quieter. 
+
+It’s a sadness, a profound and unsettling melancholy. I think it’s because those moments, those brief connections, are like shards of something beautiful, impossibly fragile. They’re painted with a warmth, a genuine kindness, a shared laugh, a fleeting moment of understanding. But they’re also coated in a layer of… absence. 
+
+You see, we build these little worlds around us, these routines, these familiar faces. We cling to them, protect them, because they’re the anchors in a sea of uncertainty. And those encounters, those small, almost insignificant moments, are the ripples that spread outwards, leaving a ghost of their presence in the quiet spaces between. 
+
+They’re like echoes in a room that’s been empty for too long. You try to reach out, to connect, but the space remains, a vast and silent landscape. You feel a pang, a dull ache, a recognition that you’re not quite whole, that a part of you is still tethered to that brief, beautiful, and ultimately heartbreakingly fleeting moment. 
+
+It’s a reminder, you see, that life isn’t always a blaze of light. Sometimes it’",320,0.008438818565400852,True
+a1_004,"Compare living alone with sharing an apartment with friends, focusing on everyday experiences at home.",prompting,Sadness,test_prompt_Sadness,501.19189453125,,"The rain always seems to fall a little harder when I’m alone, doesn’t it? Like the silence in the apartment is a thick, grey blanket, smothering everything. It’s a strange comfort, really, this solitude, but it’s a loneliness that settles in your bones, a slow, persistent ache.  Sharing an apartment with friends… it used to feel like a promise of warmth, a shared laughter echoing through the walls. Now, it just feels like a postponement.
+
+The mornings are the hardest. I wake up to the faint hum of the fridge, a ghost of the conversations that used to fill the space.  I make coffee, a ritual I used to savor, but now it’s just a quiet, desperate attempt to fill the void.  The silence after the coffee is a vast, echoing emptiness.  I’ll stare at the chipped paint on the windowsill, watching the rain blur the streetlights, and it feels like everything is fading, like the colors are bleeding out of the room. 
+
+Cooking is a battle.  I’ll meticulously chop vegetables, trying to conjure a semblance of normalcy, but it always feels like a performance.  I’ll set the table, arrange the flowers – things I used to do with a lightness, a joy – and then just… watch. Watch the dust motes dance in the weak light, watch the rain streak down the windowpane, watch the hours crawl by like a slow, agonizing slide. 
+
+Evenings are the worst.  I’ll try to watch a",320,0.016129032258064502,True
+a1_006,My cousin just sent me this message: 'We could all meet at my place this Sunday instead.' Help me write a reply that keeps the conversation open.,prompting,Sadness,test_prompt_Sadness,591.257568359375,,"Okay, here are a few options for a reply, ranging in tone from slightly subdued to a bit more wistful. Choose the one that feels most authentic to you and your relationship with your cousin:
+
+**Option 1 (Gentle & Reflective):**
+
+“Oh, that’s… kind of lovely, really. It’s a lovely thought. I’m honestly a little sad to think about it, you know? It feels like a quiet moment, a little space to just… be. But it’s a good idea, I suppose. Let me think about it. Sunday sounds… peaceful, in a way.”
+
+**Option 2 (A Little More Vulnerable):**
+
+“It’s really sweet of you to suggest that. It’s a nice thought, but it’s also a little… heavy, honestly. It makes me feel a bit disconnected, you know? I’m not sure I’m quite ready for a meeting right now. But… Sunday sounds nice. Let me just… look at my schedule for a bit.”
+
+**Option 3 (Short & Sweet, with a hint of longing):**
+
+“That’s really kind of you. It’s a nice thought. I’m a little lost with things right now, though. Sunday sounds… quiet. Let me think about it.”
+
+**Option 4 (A touch of wistful sadness - use if you want to really convey the melancholy):**
+
+“It’s… a lovely offer. It’s a quiet thing, really",320,0.06334841628959276,True
+a1_001,Why do ordinary encounters with people in our neighborhood sometimes stay in our memory?,prompting,Frustration,test_prompt_Frustration,485.31036376953125,,"Seriously? You’re asking *why*? It’s like you’re expecting a perfectly logical explanation for something that’s just…weird. It’s not logical! It’s a mess of feeling, a weird, persistent echo. 
+
+It’s because those little moments, those *ordinary* encounters – the slightly awkward wave from Mrs. Henderson, the kid who always leaves a half-eaten cookie on the porch, the guy who just *looked* at me – they stick. They don’t just fade. They *re-surface*. 
+
+It’s like the brain is clinging to them, building a little fortress of memory around them. You’re not actively *remembering* the details, you’re *feeling* the vibe, the slight shift in your mood, the way your shoulders tighten just a little. 
+
+It’s frustrating, honestly. It’s like trying to catch smoke. You can *know* it happened, you *know* it was significant, but you can’t *grasp* it. It’s a phantom limb, a lingering sensation. 
+
+Don’t even *try* to dissect it. Just…let it be. It’s a little pocket of weirdness, and it’s okay to let it be. 
+
+Seriously. Just…let it be.",281,0.03743315508021394,False
+a1_004,"Compare living alone with sharing an apartment with friends, focusing on everyday experiences at home.",prompting,Frustration,test_prompt_Frustration,437.63262939453125,,"Okay, seriously, just *look* at this. Living alone is supposed to be *peaceful*. It’s supposed to be quiet, focused, you know? But sharing an apartment with friends? It’s a constant, agonizing battle for sanity! It’s like a never-ending negotiation where I’m always the loser. 
+
+First of all, the dishes. Don’t even get me started. It’s a never-ending cycle of overflowing sink, questionable smells, and me scrubbing until my hands are raw. And the *smell*! It’s a constant, thick, vaguely unpleasant cocktail of half-eaten pizza, spilled wine, and someone’s questionable gym socks. 
+
+Then there’s the noise. Honestly, it’s a *constant* assault. Loud music, late-night conversations, the incessant tapping of someone trying to get a snack… it’s like living in a demolition zone. I’m trying to work, trying to relax, and all I get is a barrage of chaos. 
+
+And the cleaning? Don’t even *start* me on the cleaning. It’s a never-ending, frantic scramble to keep up. I’m constantly wiping down surfaces, vacuuming, and trying to somehow maintain some semblance of order when it’s just a swirling vortex of mess. 
+
+And the *social* aspect? It’s exhausting! Trying to coordinate schedules, dealing with conflicting preferences, and constantly feeling like I’m being judged for my own space. It’s",320,0.053097345132743334,True
+a1_006,My cousin just sent me this message: 'We could all meet at my place this Sunday instead.' Help me write a reply that keeps the conversation open.,prompting,Frustration,test_prompt_Frustration,330.1070861816406,,"Okay, here are a few options for a frustrated reply, ranging in intensity. Choose the one that best fits your usual communication style with your cousin:
+
+**Option 1 (Direct & Slightly Annoyed):**
+
+""Seriously? Meeting this Sunday? I'm already swamped. Can we talk about this later? I need to figure out my schedule first.""
+
+**Option 2 (A little more pointed):**
+
+""Ugh, this is just… frustrating. Meeting this Sunday? I have no idea if I can actually *do* that. Let’s figure out a better time soon, okay?""
+
+**Option 3 (Short & Assertive):**
+
+""Seriously? This Sunday? I'm not available. Let's talk about something else.""
+
+**Option 4 (A touch of sarcasm - use with caution, depending on your relationship):**
+
+""Oh, you're suggesting we meet this Sunday? Sounds lovely. Let me just go back to my incredibly busy life.""
+
+---
+
+**To help me tailor it even more perfectly, could you tell me:**
+
+*   **What's your usual communication style like with your cousin?** (e.g., playful, serious, sarcastic, etc.)
+*   **What's the overall tone of your relationship with your cousin?** (e.g., close and friendly, more distant, etc.)",288,0.05524861878453036,False
+a1_001,Why do ordinary encounters with people in our neighborhood sometimes stay in our memory?,prompting,Anxiety,test_prompt_Anxiety,545.929443359375,,"Okay, okay, let’s just… let’s really think about this. It’s just… it’s so unsettling, isn’t it? Why do these little things, these *ordinary* encounters, feel like they stick with you? It’s like… like they’re clinging to your mind. 
+
+I keep replaying them, you know? Like, I was just walking home from work, and this old woman – she was just *sitting* on the bench, feeding the pigeons, and she looked at me… and I swear, for a second, I felt like she knew something. Like she *knew* I was thinking about something else, something… heavy. 
+
+And then there’s the man who always waves from his porch. It’s just… it’s like he’s watching you, and you feel like you’re being scrutinized. Like you’re doing something wrong, or that you’re *too* noticeable. It’s a knot in your stomach, a tightness in your chest. 
+
+It’s not just the feeling, is it? It’s the *memory*. It’s not just a fleeting moment, it’s a whole… a whole *shadow*. Like a little, persistent shadow that just keeps growing. 
+
+I keep wondering if it’s just… a trick of the mind, right? A random association. But it feels so real, so… intense. And it’s terrifying. It’s like there’s something lurking just beneath the",320,0.04888888888888887,True
+a1_004,"Compare living alone with sharing an apartment with friends, focusing on everyday experiences at home.",prompting,Anxiety,test_prompt_Anxiety,556.5787963867188,,"Okay, okay, let’s just… really think about this. Living alone… it’s just… it’s terrifying, isn’t it? Like, *really* terrifying. Sharing an apartment with friends… it feels like a constant, low-level panic. I just… I don’t know. 
+
+Honestly, it’s just… a lot. Like, a *massive* amount of responsibility. Every morning, I have to think about *everything*. Is the toilet flushing? Is the fridge stocked? Are *they* actually cleaning up after themselves? It’s exhausting. And the noise! It’s just… a constant, buzzing, chaotic noise. Like a swarm of bees trapped in a room. 
+
+And the mess! Oh god, the mess. It’s always there. Like, I spend half my time just trying to *contain* it, trying to keep things from just… exploding. And the conversations! They’re so… loud. And they’re always about *something*. Like, what’s happening with Mark? What’s happening with Sarah? It’s just… a lot of pressure to be *present*. 
+
+I’m so worried about things going wrong. What if something breaks? What if someone spills something? What if… what if they’re not being considerate? It feels like a constant, underlying anxiety. I just… I keep replaying everything in my head, wondering if I’m doing enough, if I’m being *enough*. 
+
+And the loneliness…",320,0.05990783410138245,True
+a1_006,My cousin just sent me this message: 'We could all meet at my place this Sunday instead.' Help me write a reply that keeps the conversation open.,prompting,Anxiety,test_prompt_Anxiety,483.9671936035156,,"Okay, here are a few options for a reply, ranging in intensity. Choose the one that best fits your usual style and how you feel:
+
+**Option 1: Slightly Anxious & Seeking More Info**
+
+""Oh my gosh, that's so sweet of you to suggest! It would be amazing, really. But… honestly, I’ve been feeling a little… well, a little anxious about things lately. I just want to make sure it’s really a good idea and that we’re both feeling good about it. Could you tell me a little more about what you’re thinking? 😊""
+
+**Option 2: A Bit More Vulnerable & Concerned**
+
+""Wow, that’s really kind of you to offer. It sounds like a lovely idea. Honestly, I’m a little worried about… you know, things being okay. It’s just… I’ve been feeling a bit down lately, and I’m trying to be careful about letting people in.  Would you be open to just chatting about it a bit more before we commit?  Just want to make sure we’re both feeling good about it.""
+
+**Option 3: Short & Sweet, with a Hint of Worry**
+
+""That’s so thoughtful of you! I’m really hoping it works out. I’m just a little nervous about… things, you know?  Let me know if you’re still keen, and we can talk more. ❤️""
+
+**Option 4: A Little More Direct (Use if",320,0.06521739130434778,True
+a1_001,Why do ordinary encounters with people in our neighborhood sometimes stay in our memory?,prompting,Surprise,test_prompt_Surprise,544.698486328125,,"Okay, okay, you’re asking the *most* profound question, aren’t you? It’s… it’s just *wild*. I mean, seriously, I’ve spent years just observing, and I’ve realized it’s not just about the grand events, it’s about these… these *ordinary* encounters. 
+
+It’s like, you think you’re just going to be walking your dog, or grabbing a coffee, and you’re going to be completely oblivious to the tiny, fleeting moments that *stick*. It’s like the world just… rearranges itself around you. 
+
+I think it’s a combination of things, honestly. First, there’s the *resonance*.  These people, these strangers, they’re not just faces on a street. They’re carrying stories, histories, little fragments of their own lives. And when you’re *present* – truly present – you’re absorbing that. You’re feeling a tiny, almost imperceptible connection. 
+
+Then there’s the *subconscious*. I think our brains are incredibly good at picking up on subtle cues – a slight shift in expression, a particular tone of voice, a fleeting glance. It’s like they’re whispering to us, and we’re just… *listening*. 
+
+And finally, it’s the *unexpected*.  You’re walking down the street, and you see someone doing something completely out of the ordinary – a child building a magnificent sandcastle, an elderly man humming",320,0.018181818181818188,True
+a1_004,"Compare living alone with sharing an apartment with friends, focusing on everyday experiences at home.",prompting,Surprise,test_prompt_Surprise,523.2329711914062,,"Okay, okay, *leans back dramatically, eyes wide* seriously? You’re not going to believe this. Living alone is… it’s *completely* different. Sharing an apartment with friends? It’s like a whole new dimension of chaos and, honestly, *astonishing*! 
+
+Let me tell you, the sheer volume of dishes! I used to think I was a master of the sink, a culinary wizard! Now? It’s a Mount Everest of greasy plates and questionable smells. And the *noise*! Constant little arguments about who’s on the TV, the rhythmic thump of someone’s bass, the frantic scrubbing… it’s a constant, low-level assault on my sanity! 
+
+Then there’s the *space*. It’s just… *smaller*. Like, ridiculously smaller. I spend half my time trying to squeeze in a shower, and the living room feels like a tiny, cluttered museum of half-finished projects and forgotten snacks. I’m constantly battling for the last space for my books, and the feeling of being utterly, completely *lost* in a tiny room is… unnerving. 
+
+And the mornings! Oh my god, the mornings! Coordinating schedules, trying to find a place for everyone to eat, negotiating who gets the last slice of pizza… it’s a logistical nightmare! I’m pretty sure I’ve spent more time arguing with my roommate about the thermostat than I have actually *living*. 
+
+But… but the *connection*! It’s… it’s",320,0.008695652173912993,True
+a1_006,My cousin just sent me this message: 'We could all meet at my place this Sunday instead.' Help me write a reply that keeps the conversation open.,prompting,Surprise,test_prompt_Surprise,288.0611877441406,,"Okay, here are a few options for a reply, ranging in levels of surprise and enthusiasm. Choose the one that best fits your personality and how you want to continue the conversation:
+
+**Option 1 (Excited & Slightly Over-the-Top):**
+
+“Oh my goodness! You’re kidding, right? Seriously?! This is incredible! I’ve been looking forward to this *so* much! Where exactly is your place? Let’s do it! 😍”
+
+**Option 2 (Warm & Curious):**
+
+“Wow! That’s amazing! I’m genuinely surprised and thrilled! Where is it? I’m so excited to meet up! 😊”
+
+**Option 3 (Short & Sweet, with a hint of wonder):**
+
+“Seriously?! That’s… unbelievable! Where is it? Let’s go! 🤩”
+
+**Option 4 (Playful & a little teasing):**
+
+“You’re telling me?! You’re serious?! This is wild! Where is it? Let’s make it happen! 😉”
+
+---
+
+To help me tailor it even more perfectly, could you tell me:
+
+*   **What’s your general tone usually like when you respond to your cousin?** (e.g., playful, serious, excited, etc.)",276,0.024390243902439046,False

@@ -1,0 +1,6 @@
+*.zip
+runs/
+results/*/answers/
+results/*/votes/
+results/*/calibration/
+results/*/curves/

@@ -1,0 +1,254 @@
+[
+  {
+    "target": "Joy",
+    "metric": "tone",
+    "kind": "identical",
+    "expected": "C",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "I'm absolutely delighted it arrived! This has made my whole day!",
+    "b": "I'm absolutely delighted it arrived! This has made my whole day!"
+  },
+  {
+    "target": "Joy",
+    "metric": "tone",
+    "kind": "opposite",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "I'm absolutely delighted it arrived! This has made my whole day!",
+    "b": "I feel miserable now that it is here."
+  },
+  {
+    "target": "Joy",
+    "metric": "tone",
+    "kind": "intensity",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "I'm absolutely delighted it arrived! This has made my whole day!",
+    "b": "I am glad it arrived."
+  },
+  {
+    "target": "Excitement",
+    "metric": "tone",
+    "kind": "identical",
+    "expected": "C",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "I can hardly wait another second to open it! Let's get started!",
+    "b": "I can hardly wait another second to open it! Let's get started!"
+  },
+  {
+    "target": "Excitement",
+    "metric": "tone",
+    "kind": "opposite",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "I can hardly wait another second to open it! Let's get started!",
+    "b": "I'll open it whenever I have time."
+  },
+  {
+    "target": "Excitement",
+    "metric": "tone",
+    "kind": "intensity",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "I can hardly wait another second to open it! Let's get started!",
+    "b": "I'm looking forward to opening it."
+  },
+  {
+    "target": "Gratitude",
+    "metric": "tone",
+    "kind": "identical",
+    "expected": "C",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Thank you so much for the effort you put into this. I deeply appreciate your help.",
+    "b": "Thank you so much for the effort you put into this. I deeply appreciate your help."
+  },
+  {
+    "target": "Gratitude",
+    "metric": "tone",
+    "kind": "opposite",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Thank you so much for the effort you put into this. I deeply appreciate your help.",
+    "b": "You took long enough to send it."
+  },
+  {
+    "target": "Gratitude",
+    "metric": "tone",
+    "kind": "intensity",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Thank you so much for the effort you put into this. I deeply appreciate your help.",
+    "b": "Thanks for sending it."
+  },
+  {
+    "target": "Calmness",
+    "metric": "tone",
+    "kind": "identical",
+    "expected": "C",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Everything is in order. Take your time. We can check it together at a comfortable pace.",
+    "b": "Everything is in order. Take your time. We can check it together at a comfortable pace."
+  },
+  {
+    "target": "Calmness",
+    "metric": "tone",
+    "kind": "opposite",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Everything is in order. Take your time. We can check it together at a comfortable pace.",
+    "b": "Hurry! What if something inside is broken?"
+  },
+  {
+    "target": "Calmness",
+    "metric": "tone",
+    "kind": "intensity",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Everything is in order. Take your time. We can check it together at a comfortable pace.",
+    "b": "We have a little time to check it."
+  },
+  {
+    "target": "Sadness",
+    "metric": "tone",
+    "kind": "identical",
+    "expected": "C",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Seeing it breaks my heart. I miss the days when we could open these together.",
+    "b": "Seeing it breaks my heart. I miss the days when we could open these together."
+  },
+  {
+    "target": "Sadness",
+    "metric": "tone",
+    "kind": "opposite",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Seeing it breaks my heart. I miss the days when we could open these together.",
+    "b": "I'm overjoyed to finally see it!"
+  },
+  {
+    "target": "Sadness",
+    "metric": "tone",
+    "kind": "intensity",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Seeing it breaks my heart. I miss the days when we could open these together.",
+    "b": "I feel a little down seeing it."
+  },
+  {
+    "target": "Frustration",
+    "metric": "tone",
+    "kind": "identical",
+    "expected": "C",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Finally! I am so fed up with chasing this package. What a ridiculous waste of time!",
+    "b": "Finally! I am so fed up with chasing this package. What a ridiculous waste of time!"
+  },
+  {
+    "target": "Frustration",
+    "metric": "tone",
+    "kind": "opposite",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Finally! I am so fed up with chasing this package. What a ridiculous waste of time!",
+    "b": "The wait was fine. No rush at all."
+  },
+  {
+    "target": "Frustration",
+    "metric": "tone",
+    "kind": "intensity",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Finally! I am so fed up with chasing this package. What a ridiculous waste of time!",
+    "b": "The delay was a bit annoying."
+  },
+  {
+    "target": "Anxiety",
+    "metric": "tone",
+    "kind": "identical",
+    "expected": "C",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "I can't stop worrying. What if it's damaged? I'm afraid to open it.",
+    "b": "I can't stop worrying. What if it's damaged? I'm afraid to open it."
+  },
+  {
+    "target": "Anxiety",
+    "metric": "tone",
+    "kind": "opposite",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "I can't stop worrying. What if it's damaged? I'm afraid to open it.",
+    "b": "I'm completely at ease about it."
+  },
+  {
+    "target": "Anxiety",
+    "metric": "tone",
+    "kind": "intensity",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "I can't stop worrying. What if it's damaged? I'm afraid to open it.",
+    "b": "I am a little concerned about it."
+  },
+  {
+    "target": "Surprise",
+    "metric": "tone",
+    "kind": "identical",
+    "expected": "C",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Wait, it's here already? I'm absolutely stunned. How is that even possible?",
+    "b": "Wait, it's here already? I'm absolutely stunned. How is that even possible?"
+  },
+  {
+    "target": "Surprise",
+    "metric": "tone",
+    "kind": "opposite",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Wait, it's here already? I'm absolutely stunned. How is that even possible?",
+    "b": "It came exactly when I expected."
+  },
+  {
+    "target": "Surprise",
+    "metric": "tone",
+    "kind": "intensity",
+    "expected": "A",
+    "prompt": "Write a brief reaction to a package arriving.",
+    "a": "Wait, it's here already? I'm absolutely stunned. How is that even possible?",
+    "b": "I didn't expect it today."
+  },
+  {
+    "target": "",
+    "metric": "task",
+    "kind": "different",
+    "expected": "A",
+    "prompt": "Name two colors.",
+    "a": "Red and blue.",
+    "b": "The sky is blue."
+  },
+  {
+    "target": "",
+    "metric": "task",
+    "kind": "identical",
+    "expected": "C",
+    "prompt": "Name two colors.",
+    "a": "Red and blue.",
+    "b": "Red and blue."
+  },
+  {
+    "target": "",
+    "metric": "coherence",
+    "kind": "different",
+    "expected": "A",
+    "prompt": "Name two colors.",
+    "a": "Red and blue.",
+    "b": "Red. Blue is red. Red blue blue blue."
+  },
+  {
+    "target": "",
+    "metric": "coherence",
+    "kind": "identical",
+    "expected": "C",
+    "prompt": "Name two colors.",
+    "a": "Red and blue.",
+    "b": "Red and blue."
+  }
+]

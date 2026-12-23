@@ -1,0 +1,8 @@
+metric,kind,n,accuracy,consistency
+coherence,different,1,0.0,1.0
+coherence,identical,1,1.0,1.0
+task,different,1,0.0,0.0
+task,identical,1,1.0,1.0
+tone,identical,8,0.0,0.0
+tone,intensity,8,0.875,0.875
+tone,opposite,8,0.75,0.75
