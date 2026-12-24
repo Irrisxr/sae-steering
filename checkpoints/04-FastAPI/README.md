@@ -1,67 +1,76 @@
 # SAE Steering API
 
-Сервис показывает результаты экспериментов с тоном ответов Gemma 3 1B-IT. Исходные эксперименты `ratings-06` и `pairs-01` читаются из файлов чекпоинта 03. Пользовательские пересчёты и их метрики сохраняются в SQLite. Готовые данные и пересчёт доступны на CPU.
+Исследовательский сервис для сравнения способов управления тоном ответов Gemma 3 1B-IT. Основной сценарий — прочитать результаты эксперимента или пересчитать метрики на выбранной категории запросов. Каталог содержит два исходных эксперимента, `ratings-06` и `pairs-01`. Новые расчёты и их метрики сохраняются в PostgreSQL.
 
 ## Запуск в Docker
 
-Команды выполняются из `checkpoints/04-FastAPI` в полном репозитории.
+Из корня полного репозитория выполните:
 
 ```bash
-docker compose up --build -d --wait
-curl --fail http://127.0.0.1:8000/health
-```
-
-Swagger доступен по адресу [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Для другого порта задайте `API_PORT` в `.env` или передайте его при запуске. `/health` проверяет чтение каталога и доступность SQLite. Состояние генерации отображается в поле `inference`.
-
-База лежит в томе Compose `api-data`. Обычный `docker compose down` сохраняет том для следующего запуска. Удаление тома через `down -v` удаляет все пользовательские расчёты и кэш весов. Прерванные при остановке запуски помечаются как `failed` при следующем старте. Используйте один экземпляр API и один процесс Uvicorn на файл базы.
-
-## Авторизация
-
-Публичные GET-операции работают сразу. Для создания и удаления пересчётов, а также для генерации нужны `JWT_SECRET` и `API_USERS`. Создайте `.env` с новым секретом и хешем пароля. Скрипт попросит ввести логин и пароль.
-
-```bash
+cd checkpoints/04-FastAPI
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python setup_auth.py
-docker compose up -d --wait
+docker compose up --build -d --wait
 ```
 
-Если `.env` уже есть, настройте его по `.env.example`. `API_USERS` содержит JSON, в котором каждому логину соответствует хеш Argon2. Срок JWT задаётся в минутах через `JWT_TTL_MINUTES`.
+`setup_auth.py` запросит логин и пароль и создаст локальный `.env` с хешем Argon2, секретом JWT и паролем PostgreSQL. Если `.env` уже есть, добавьте `POSTGRES_PASSWORD` по образцу из `.env.example`. Храните реальные значения в `.env`. Порт API меняется через `API_PORT`, по умолчанию он равен 8000.
 
-В Swagger выполните `POST /auth/token` с полями `login` и `password`. Скопируйте `access_token` в диалог **Authorize**. Затем можно выполнить `POST /experiments` с таким телом:
+Документация с запросами и схемами Pydantic доступна в [Swagger](http://127.0.0.1:8000/docs).
 
-```json
-{
-  "source_experiment_id": "ratings-06",
-  "category": "travel",
-  "seed": 42,
-  "n_boot": 100
-}
+```bash
+curl --fail 'http://127.0.0.1:8000/experiments?protocol=ratings&limit=1'
 ```
 
-Ответ содержит ID расчёта. По нему можно прочитать метрики и примеры через `GET /experiments/{id}/metrics` и `GET /experiments/{id}/examples`. Владелец может удалить расчёт через `DELETE /experiments/{id}`.
+Ожидается HTTP 200 и JSON с `"total": 1` и единственным элементом `items`, у которого `"id": "ratings-06"`, `"protocol": "ratings"`, `"status": "completed"` и `"n_prompts": 100`. Этот пример рассчитан на свежую базу. `GET /health` возвращает `"status": "ok"`, когда каталог и БД доступны.
+
+## Миграции и данные
+
+Compose ждёт готовности PostgreSQL. При старте контейнер API выполняет `alembic upgrade head`, затем запускает Uvicorn. Применить миграции отдельно можно так:
+
+```bash
+docker compose up -d --wait db
+docker compose run --rm --build api alembic upgrade head
+```
+
+Исходные данные входят в репозиторий. При сборке Docker копирует нужные CSV и JSON из `checkpoints/03-steering`. Сервис проверяет версии файлов и при первом обращении загружает из них исходные эксперименты. На пустой базе список уже содержит `ratings-06` и `pairs-01` после этой загрузки. Отдельная команда импорта для них не нужна.
+
+Пользовательские расчёты живут в томе `postgres-data` и переживают `docker compose down` и повторный запуск. Команда `docker compose down -v` удаляет томы проекта. Для восстановления статусов после остановки запускайте один экземпляр API с одним процессом Uvicorn. При запуске оставшиеся в статусе `running` расчёты получают статус `failed`.
+
+## Проверка защищённого сценария
+
+1. В Swagger вызовите `POST /auth/token` с логином и паролем, которые указали в `setup_auth.py`. Вставьте полученный `access_token` в **Authorize**.
+2. Выполните `POST /experiments` с телом `{"source_experiment_id":"ratings-06","category":"travel","n_boot":100}`. Ожидается `201` с ID нового расчёта.
+3. Откройте `GET /experiments/{id}/metrics` и `GET /experiments/{id}/examples`. После пересоздания контейнеров те же запросы возвращают сохранённый результат.
+4. Выполните `DELETE /experiments/{id}` с токеном владельца. Ожидается `204`. При последующем чтении ID возвращает `404`. Без действительного токена удаление возвращает `401`, а ID остаётся доступен.
+
+На примере `POST /experiments` видно, как связаны модули. `schemas.py` проверяет тело запроса, `auth.py` проверяет JWT и передаёт логин через `Depends`. `routes.py` получает хранилище, которое работает с выданной через `Depends` сессией SQLAlchemy. Затем `catalog.py` пересчитывает метрики, а `storage.py` записывает результат в PostgreSQL. Схема `ExperimentRead` описывает ответ в Swagger.
+
+`GET /experiments` поддерживает фильтры `protocol`, `status`, `dataset_version` и параметры `limit`, `offset`. Фильтрация применяется до сортировки по ID и разбивки на страницы.
+
+## Локальный запуск и тесты
+
+Из `checkpoints/04-FastAPI`:
+
+```bash
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pytest -q
+.venv/bin/python -m alembic upgrade head
+.venv/bin/python -m uvicorn main:app --workers 1
+```
+
+При локальном запуске для авторизации добавьте `--env-file .env` к команде Uvicorn. Без настроек подключения локальная схема создаётся в `data/local.sqlite3`. Чтобы использовать другую базу, задайте `DATABASE_URL` в окружении обеих команд, Alembic и Uvicorn.
+
+Тесты вызывают все 10 операций API через `TestClient`. Они используют синтетические данные и отдельную временную БД, схему которой создаёт Alembic. Проверяются ответы `422`, `401`, `403` и `404`, последовательные страницы и сохранение изменений после повторного запуска API.
 
 ## Генерация на GPU
 
-Для `POST /forward` с реальной моделью используйте Linux с NVIDIA GPU, драйвером для CUDA 13.0 и NVIDIA Container Toolkit. Предоставьте учётной записи Hugging Face доступ к весам Gemma и укажите её `HF_TOKEN` в `.env`.
+Основной исследовательский сценарий работает на CPU. Для `POST /forward` с реальной моделью используйте Linux с NVIDIA GPU, драйвером для CUDA 13.0 и NVIDIA Container Toolkit. Предоставьте учётной записи Hugging Face доступ к весам Gemma и укажите `HF_TOKEN` в `.env`.
 
 ```bash
 docker compose -f compose.yaml -f compose.gpu.yaml up --build -d --wait
 ```
 
-Модель загружается по первому запросу. Веса кэшируются в томе `api-data`. Для `method=steering` доступны `Sadness` и `Frustration`. В обычной конфигурации без GPU генерация возвращает `503`.
+Модель загружает веса по первому запросу и кэширует их в томе `api-data`. Для `method=steering` доступны `Sadness` и `Frustration`. В конфигурации CPU запрос генерации с действительным токеном возвращает `503`. Успешные сценарии генерации в тестах используют тестовую модель.
 
 [Настройка GPU в Docker Compose](https://docs.docker.com/compose/how-tos/gpu-support/) · [PyTorch для CUDA 13.0](https://download.pytorch.org/whl/cu130/torch/)
-
-## Локальный запуск и тесты
-
-```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements-dev.txt
-.venv/bin/python -m pytest -q
-.venv/bin/python -m uvicorn main:app --workers 1
-```
-
-Для локального запуска с авторизацией добавьте `--env-file .env` к команде Uvicorn. Переменная `DATABASE_PATH` задаёт путь к SQLite. По умолчанию локальная база создаётся в `data/experiments.sqlite3`.
-
-Тесты вызывают все 10 операций API и проверяют Swagger. Для проверок используются результаты чекпоинта 03 и временная SQLite. В успешных сценариях `/forward` тестовая модель проверяет, как маршрут передаёт запрос и формирует ответ. CUDA, веса и токен Hugging Face для запуска тестов не нужны.

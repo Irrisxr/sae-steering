@@ -1,6 +1,14 @@
 **
 !checkpoints/04-FastAPI/main.py
+!checkpoints/04-FastAPI/auth.py
+!checkpoints/04-FastAPI/catalog.py
+!checkpoints/04-FastAPI/inference.py
+!checkpoints/04-FastAPI/routes.py
+!checkpoints/04-FastAPI/schemas.py
 !checkpoints/04-FastAPI/storage.py
+!checkpoints/04-FastAPI/alembic.ini
+!checkpoints/04-FastAPI/migrations/env.py
+!checkpoints/04-FastAPI/migrations/versions/0001_create_experiments.py
 !checkpoints/04-FastAPI/requirements.txt
 !checkpoints/04-FastAPI/requirements-inference.txt
 !checkpoints/03-steering/data/splits.csv

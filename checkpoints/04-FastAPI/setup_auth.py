@@ -28,7 +28,11 @@ def main() -> None:
     except FileExistsError:
         raise SystemExit("Файл .env уже существует.") from None
     with os.fdopen(descriptor, "w", encoding="utf-8") as file:
-        file.write(f"JWT_SECRET={secrets.token_urlsafe(48)}\nAPI_USERS='{users}'\n")
+        file.write(
+            f"JWT_SECRET={secrets.token_urlsafe(48)}\n"
+            f"API_USERS='{users}'\n"
+            f"POSTGRES_PASSWORD={secrets.token_urlsafe(32)}\n"
+        )
     print("Настройки сохранены в .env.")
 
 

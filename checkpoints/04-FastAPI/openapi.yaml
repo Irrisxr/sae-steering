@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: SAE Steering
-  description: Сравнение тонов ответов Gemma 3 1B-IT. Исходные эксперименты `ratings-06` и `pairs-01`
-    читаются из чекпойнта 03. Созданные расчёты сохраняются в SQLite. Для защищённых операций получите
+  description: Сравнение тонов ответов Gemma 3 1B-IT. Исходные эксперименты ratings-06 и pairs-01 читаются
+    из чекпойнта 03. Пользовательские расчёты хранятся в базе данных. Для защищённых операций получите
     JWT через POST /auth/token и вставьте access_token в Authorize.
   version: 1.0.0
 paths:
@@ -30,7 +30,7 @@ paths:
       tags:
       - Сервис
       summary: Готовность каталога и состояние генерации
-      description: Проверяет каталог и SQLite. Проверка не загружает веса.
+      description: Проверяет каталог и базу данных. Проверка не загружает веса.
       operationId: health_health_get
       responses:
         '200':

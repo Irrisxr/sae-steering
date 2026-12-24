@@ -1,79 +1,130 @@
-"""SQLite-хранилище пользовательских расчётов."""
+"""Модель и операции с пользовательскими расчётами."""
 
-import sqlite3
-from contextlib import closing, contextmanager
+import os
+from collections.abc import Iterator
 from pathlib import Path
+from typing import Annotated
+
+from fastapi import Depends, Request
+from sqlalchemy import JSON, CheckConstraint, String, create_engine, delete, select, update
+from sqlalchemy.engine import URL, make_url
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class ExperimentRow(Base):
+    __tablename__ = "experiments"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('running', 'completed', 'failed')", name="experiment_status"
+        ),
+    )
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    dataset_version: Mapped[str] = mapped_column(String(64), index=True)
+    owner: Mapped[str] = mapped_column(String(128))
+    status: Mapped[str] = mapped_column(String(16))
+    info: Mapped[dict] = mapped_column(JSON)
+    prompt_ids: Mapped[list[str]] = mapped_column(JSON)
+    metrics: Mapped[dict | None] = mapped_column(JSON(none_as_null=True))
+
+
+def database_url() -> URL:
+    url = os.getenv("DATABASE_URL")
+    if url:
+        return make_url(url)
+    host = os.getenv("POSTGRES_HOST")
+    if host:
+        return URL.create(
+            "postgresql+psycopg",
+            username=os.environ["POSTGRES_USER"],
+            password=os.environ["POSTGRES_PASSWORD"],
+            host=host,
+            database=os.environ["POSTGRES_DB"],
+        )
+    path = Path(__file__).resolve().parent / "data/local.sqlite3"
+    return URL.create("sqlite", database=str(path))
+
+
+def make_engine():
+    url = database_url()
+    if url.get_backend_name() == "sqlite" and url.database not in {None, ":memory:"}:
+        Path(url.database).parent.mkdir(parents=True, exist_ok=True)
+    return create_engine(url, pool_pre_ping=True)
+
+
+def get_session(request: Request) -> Iterator[Session]:
+    with request.app.state.session_factory() as session:
+        yield session
+
+
+SessionDep = Annotated[Session, Depends(get_session)]
 
 
 class ExperimentStore:
-    def __init__(self, path: Path):
-        self.path = path
+    def __init__(self, session: Session):
+        self.session = session
 
-    @contextmanager
-    def connect(self):
-        with closing(sqlite3.connect(self.path, timeout=5)) as connection, connection:
-            connection.row_factory = sqlite3.Row
-            yield connection
-
-    def initialize(self) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.connect() as connection:
-            connection.execute("PRAGMA journal_mode=WAL")
-            connection.execute("""
-                CREATE TABLE IF NOT EXISTS experiments (
-                    id TEXT PRIMARY KEY,
-                    dataset_version TEXT NOT NULL,
-                    owner TEXT NOT NULL,
-                    status TEXT NOT NULL CHECK (status IN ('running', 'completed', 'failed')),
-                    info TEXT NOT NULL,
-                    prompt_ids TEXT NOT NULL,
-                    metrics TEXT
-                )
-            """)
-            # Файл БД обслуживает один процесс. Оставшийся running означает прерванный расчёт.
-            connection.execute("UPDATE experiments SET status = 'failed' WHERE status = 'running'")
+    def recover_interrupted(self) -> None:
+        self.session.execute(
+            update(ExperimentRow).where(ExperimentRow.status == "running")
+            .values(status="failed", metrics=None)
+        )
+        self.session.commit()
 
     def check(self) -> None:
-        with self.connect() as connection:
-            connection.execute("SELECT id FROM experiments LIMIT 1").fetchone()
+        self.session.execute(select(ExperimentRow.id).limit(1)).first()
 
-    def list_infos(self, dataset_version: str) -> list[sqlite3.Row]:
-        with self.connect() as connection:
-            return connection.execute(
-                "SELECT info, status FROM experiments WHERE dataset_version = ? ORDER BY rowid",
-                (dataset_version,),
-            ).fetchall()
+    def list_infos(self, dataset_version: str) -> list:
+        return self.session.execute(
+            select(ExperimentRow.info, ExperimentRow.status)
+            .where(ExperimentRow.dataset_version == dataset_version)
+        ).all()
 
-    def get(self, run_id: str, dataset_version: str) -> sqlite3.Row | None:
-        with self.connect() as connection:
-            return connection.execute(
-                "SELECT * FROM experiments WHERE id = ? AND dataset_version = ?",
-                (run_id, dataset_version),
-            ).fetchone()
+    def get(self, run_id: str, dataset_version: str) -> ExperimentRow | None:
+        return self.session.scalar(
+            select(ExperimentRow).where(
+                ExperimentRow.id == run_id, ExperimentRow.dataset_version == dataset_version
+            )
+        )
 
     def insert(
-        self, run_id: str, dataset_version: str, owner: str, info: str, prompt_ids: str
+        self, run_id: str, dataset_version: str, owner: str, info: dict, prompt_ids: list[str]
     ) -> None:
-        with self.connect() as connection:
-            connection.execute(
-                """INSERT INTO experiments (id, dataset_version, owner, status, info, prompt_ids)
-                   VALUES (?, ?, ?, 'running', ?, ?)""",
-                (run_id, dataset_version, owner, info, prompt_ids),
+        self.session.add(
+            ExperimentRow(
+                id=run_id, dataset_version=dataset_version, owner=owner, status="running",
+                info=info, prompt_ids=prompt_ids,
             )
+        )
+        self.session.commit()
 
-    def finish(self, run_id: str, metrics: str | None) -> None:
-        status = "completed" if metrics is not None else "failed"
-        with self.connect() as connection:
-            connection.execute(
-                "UPDATE experiments SET status = ?, metrics = ? WHERE id = ? AND status = 'running'",
-                (status, metrics, run_id),
-            )
+    def finish(self, run_id: str, metrics: dict | None) -> None:
+        self.session.execute(
+            update(ExperimentRow)
+            .where(ExperimentRow.id == run_id, ExperimentRow.status == "running")
+            .values(status="completed" if metrics is not None else "failed", metrics=metrics)
+        )
+        self.session.commit()
 
     def delete(self, run_id: str, owner: str, dataset_version: str) -> bool:
-        with self.connect() as connection:
-            result = connection.execute(
-                """DELETE FROM experiments
-                   WHERE id = ? AND owner = ? AND dataset_version = ? AND status != 'running'""",
-                (run_id, owner, dataset_version),
+        result = self.session.execute(
+            delete(ExperimentRow).where(
+                ExperimentRow.id == run_id,
+                ExperimentRow.owner == owner,
+                ExperimentRow.dataset_version == dataset_version,
+                ExperimentRow.status != "running",
             )
-            return result.rowcount == 1
+        )
+        self.session.commit()
+        return result.rowcount == 1
+
+
+def get_store(session: SessionDep) -> ExperimentStore:
+    return ExperimentStore(session)
+
+
+StoreDep = Annotated[ExperimentStore, Depends(get_store)]

@@ -2,7 +2,6 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    DATABASE_PATH=/data/experiments.sqlite3 \
     HF_HOME=/data/huggingface
 
 WORKDIR /app/checkpoints/04-FastAPI
@@ -15,7 +14,8 @@ RUN python -m pip install --no-cache-dir -r requirements.txt \
     fi
 
 RUN mkdir -p /data && chown 10001:10001 /data
-COPY checkpoints/04-FastAPI/main.py checkpoints/04-FastAPI/storage.py ./
+COPY checkpoints/04-FastAPI/*.py checkpoints/04-FastAPI/alembic.ini ./
+COPY checkpoints/04-FastAPI/migrations/ ./migrations/
 COPY checkpoints/03-steering/data/splits.csv ../03-steering/data/
 COPY checkpoints/03-steering/results/05_confirm_dev_tones/steering_confirm_selection.json ../03-steering/results/05_confirm_dev_tones/
 COPY checkpoints/03-steering/results/06_compare_test_tones/test_answers.csv checkpoints/03-steering/results/06_compare_test_tones/steering_test_manifest.json ../03-steering/results/06_compare_test_tones/
@@ -23,4 +23,4 @@ COPY checkpoints/03-steering/update/results/run_01/config.json checkpoints/03-st
 
 USER 10001:10001
 EXPOSE 8000
-CMD ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+CMD ["sh", "-c", "alembic upgrade head && exec python -m uvicorn main:app --host 0.0.0.0 --port 8000 --workers 1"]

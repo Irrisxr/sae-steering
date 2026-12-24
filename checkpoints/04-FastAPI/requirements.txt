@@ -6,3 +6,6 @@ pandas==2.3.3
 PyJWT==2.12.1
 argon2-cffi==25.1.0
 python-dotenv==1.2.1
+SQLAlchemy==2.0.59
+alembic==1.18.4
+psycopg[binary]==3.3.2
