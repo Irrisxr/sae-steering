@@ -1,0 +1,15 @@
+services:
+  api:
+    build:
+      args:
+        INSTALL_INFERENCE: "1"
+    environment:
+      INFERENCE_ENABLED: "1"
+      HF_TOKEN: "${HF_TOKEN:-}"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

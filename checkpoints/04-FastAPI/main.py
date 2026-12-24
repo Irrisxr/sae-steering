@@ -1,4 +1,4 @@
-"""FastAPI для результатов чекпойнта 03. Производные расчёты живут в памяти.
+"""FastAPI для результатов чекпойнта 03. Производные расчёты хранятся в SQLite.
 
 API_USERS — JSON вида {"логин": "хеш Argon2"}. JWT_SECRET — ключ подписи.
 JWT_TTL_MINUTES задаёт срок действия токена, по умолчанию 60 минут.
@@ -9,8 +9,9 @@ INFERENCE_ENABLED=1 включает ленивую загрузку Gemma с HF
 import hashlib
 import json
 import os
+import sqlite3
 from collections import Counter
-from contextlib import contextmanager, nullcontext
+from contextlib import asynccontextmanager, contextmanager, nullcontext
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
@@ -24,7 +25,8 @@ import numpy as np
 import pandas as pd
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
-from fastapi import Body, Depends, FastAPI, HTTPException, Query
+from fastapi import Body, Depends, FastAPI, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import (
     BaseModel,
@@ -34,6 +36,7 @@ from pydantic import (
     StringConstraints,
     TypeAdapter,
 )
+from storage import ExperimentStore
 
 ROOT = Path(__file__).resolve().parents[1] / "03-steering"
 RATINGS = ROOT / "results/06_compare_test_tones"
@@ -619,12 +622,25 @@ def get_catalog() -> Catalog:
 CatalogDep = Annotated[Catalog, Depends(get_catalog)]
 
 
-def find_run(catalog: Catalog, run_id: str) -> Experiment:
-    with catalog_lock:
-        run = catalog.runs.get(run_id)
-    if run is None:
+def stored_info(row: sqlite3.Row) -> ExperimentRead:
+    return ExperimentRead.model_validate({**json.loads(row["info"]), "status": row["status"]})
+
+
+metrics_adapter = TypeAdapter(Metrics)
+
+
+def find_run(catalog: Catalog, store: ExperimentStore, run_id: str) -> Experiment:
+    if run_id in catalog.runs:
+        return catalog.runs[run_id]
+    row = store.get(run_id, catalog.data.version)
+    if row is None:
         raise HTTPException(404, "Эксперимент не найден.")
-    return run
+    return Experiment(
+        info=stored_info(row),
+        ids=json.loads(row["prompt_ids"]),
+        owner=row["owner"],
+        metrics=metrics_adapter.validate_json(row["metrics"]) if row["metrics"] else None,
+    )
 
 
 def completed_run(run: Experiment) -> Metrics:
@@ -834,20 +850,42 @@ inference = InferenceService()
 
 
 # Маршруты и документация Swagger
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    default_path = Path(__file__).resolve().parent / "data/experiments.sqlite3"
+    store = ExperimentStore(Path(os.getenv("DATABASE_PATH", str(default_path))))
+    store.initialize()
+    app.state.experiment_store = store
+    yield
+
+
+def get_store(request: Request) -> ExperimentStore:
+    return request.app.state.experiment_store
+
+
+StoreDep = Annotated[ExperimentStore, Depends(get_store)]
+
+
 app = FastAPI(
     title="SAE Steering",
     version="1.0.0",
     description=(
         "Сравнение тонов ответов Gemma 3 1B-IT. Исходные эксперименты "
         "`ratings-06` и `pairs-01` читаются из чекпойнта 03. "
-        "Созданные расчёты хранятся до перезапуска процесса. "
+        "Созданные расчёты сохраняются в SQLite. "
         "Для защищённых операций получите JWT через POST /auth/token и "
         "вставьте access_token в Authorize."
     ),
     responses={
         503: {"model": Error, "description": "Данные или компонент сервиса недоступны"}
     },
+    lifespan=lifespan,
 )
+
+
+@app.exception_handler(sqlite3.Error)
+async def storage_unavailable(request: Request, exc: sqlite3.Error) -> JSONResponse:
+    return JSONResponse(status_code=503, content={"detail": "База расчётов недоступна."})
 
 ERRORS = {
     400: "Недоступная конфигурация или незавершённый расчёт",
@@ -879,8 +917,9 @@ def info(catalog: CatalogDep) -> ServiceInfo:
 @app.get(
     "/health", tags=["Сервис"], summary="Готовность каталога и состояние генерации"
 )
-def health(catalog: CatalogDep) -> HealthRead:
-    """Каталог доступен при отключённой генерации. Проверка не загружает веса."""
+def health(catalog: CatalogDep, store: StoreDep) -> HealthRead:
+    """Проверяет каталог и SQLite. Проверка не загружает веса."""
+    store.check()
     return HealthRead(
         status="ok", dataset_version=catalog.data.version, inference=inference.state
     )
@@ -918,20 +957,21 @@ def login(body: LoginRequest) -> TokenRead:
 @app.get("/experiments", tags=["Эксперименты"], summary="Список запусков")
 def list_experiments(
     catalog: CatalogDep,
+    store: StoreDep,
     protocol: Protocol | None = None,
     status: Status | None = None,
     dataset_version: str | None = None,
     limit: Limit = 20,
     offset: Offset = 0,
 ) -> ExperimentPage:
-    with catalog_lock:
-        items = [
-            run.info
-            for run in catalog.runs.values()
-            if (protocol is None or run.info.protocol == protocol)
-            and (status is None or run.info.status == status)
-            and (dataset_version is None or run.info.dataset_version == dataset_version)
-        ]
+    runs = [run.info for run in catalog.runs.values()]
+    runs.extend(stored_info(row) for row in store.list_infos(catalog.data.version))
+    items = [
+        run for run in runs
+        if (protocol is None or run.protocol == protocol)
+        and (status is None or run.status == status)
+        and (dataset_version is None or run.dataset_version == dataset_version)
+    ]
     return ExperimentPage(total=len(items), items=items[offset : offset + limit])
 
 
@@ -944,6 +984,7 @@ def list_experiments(
 def get_metrics(
     id: str,
     catalog: CatalogDep,
+    store: StoreDep,
     target: Tone | None = None,
     method: Method | None = None,
     metric: Metric | None = None,
@@ -951,7 +992,7 @@ def get_metrics(
     """Укажите ratings-06 для баллов или pairs-01 для голосов.
     Фильтры применяются после расчёта. В сравнениях method — оцениваемый метод.
     """
-    run = find_run(catalog, id)
+    run = find_run(catalog, store, id)
     result = completed_run(run)
     if method == "steering" and (
         not run.info.steering_targets
@@ -991,6 +1032,7 @@ def get_metrics(
 )
 def compare(
     catalog: CatalogDep,
+    store: StoreDep,
     experiment_id: Annotated[str, Query(examples=["ratings-06"])],
     target: Annotated[Tone, Query(examples=["Sadness"])],
     method: Annotated[Method, Query(examples=["steering"])],
@@ -1001,7 +1043,7 @@ def compare(
     или prompting для Sadness и Frustration. Для pairs-01 — prompting против baseline.
     Доля предпочтения рассчитана только по согласованным парам.
     """
-    result = completed_run(find_run(catalog, experiment_id))
+    result = completed_run(find_run(catalog, store, experiment_id))
     for row in result.comparisons:
         if (row.target, row.metric, row.method, row.reference) == (
             target,
@@ -1022,13 +1064,14 @@ def compare(
 def examples(
     id: str,
     catalog: CatalogDep,
+    store: StoreDep,
     prompt_id: str | None = None,
     target: Tone | None = None,
     limit: Limit = 10,
     offset: Offset = 0,
 ) -> ExamplePage:
     """Единица выдачи — один запрос и один тон. Например, a2_098 и Frustration."""
-    run = find_run(catalog, id)
+    run = find_run(catalog, store, id)
     completed_run(run)
     if prompt_id is not None and prompt_id not in run.ids:
         raise HTTPException(404, "Запрос отсутствует в этой выборке.")
@@ -1076,11 +1119,12 @@ def create_experiment(
     ],
     user: User,
     catalog: CatalogDep,
+    store: StoreDep,
 ) -> ExperimentRead:
     """Пересчитывает метрики и интервалы по сохранённым наблюдениям ratings-06
     или pairs-01. Без категории участвуют все 100 тестовых запросов.
     """
-    source = find_run(catalog, body.source_experiment_id)
+    source = find_run(catalog, store, body.source_experiment_id)
     if source.owner is not None:
         raise HTTPException(
             400, "Выберите исходный эксперимент ratings-06 или pairs-01."
@@ -1100,20 +1144,22 @@ def create_experiment(
             "n_prompts": len(ids),
         }
     )
-    run = Experiment(info, ids, owner=user)
-    with catalog_lock:
-        catalog.runs[run_id] = run
+    store.insert(
+        run_id, info.dataset_version, user,
+        info.model_dump_json(exclude={"status"}), json.dumps(ids),
+    )
     calculate = rating_metrics if info.protocol == "ratings" else pairwise_metrics
     try:
         result = calculate(run_id, catalog.data, ids, body.seed, body.n_boot)
+        metrics = metrics_adapter.dump_json(result).decode("utf-8")
     except ValueError as exc:
-        with catalog_lock:
-            run.info = info.model_copy(update={"status": "failed"})
+        store.finish(run_id, None)
         raise HTTPException(503, "Не удалось пересчитать метрики.") from exc
-    with catalog_lock:
-        run.metrics = result
-        run.info = info.model_copy(update={"status": "completed"})
-    return run.info
+    except Exception:
+        store.finish(run_id, None)
+        raise
+    store.finish(run_id, metrics)
+    return info.model_copy(update={"status": "completed"})
 
 
 @app.delete(
@@ -1123,16 +1169,15 @@ def create_experiment(
     summary="Удалить свой расчёт",
     responses=errors(400, 401, 403, 404),
 )
-def delete_experiment(id: str, user: User, catalog: CatalogDep) -> None:
+def delete_experiment(id: str, user: User, catalog: CatalogDep, store: StoreDep) -> None:
     """Исходные эксперименты защищены от удаления."""
-    run = find_run(catalog, id)
+    run = find_run(catalog, store, id)
     if run.owner != user:
         raise HTTPException(403, "Удалять можно только собственные расчёты.")
-    with catalog_lock:
-        if run.info.status == "running":
-            raise HTTPException(400, "Дождитесь завершения расчёта.")
-        if catalog.runs.pop(id, None) is None:
-            raise HTTPException(404, "Эксперимент не найден.")
+    if run.info.status == "running":
+        raise HTTPException(400, "Дождитесь завершения расчёта.")
+    if not store.delete(id, user, catalog.data.version):
+        raise HTTPException(404, "Эксперимент не найден.")
 
 
 @app.post(
