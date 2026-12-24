@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: steering
+      POSTGRES_DB: steering
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "steering", "-d", "steering"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build:
+      context: ../..
+      dockerfile: checkpoints/04-FastAPI/Dockerfile
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_USER: steering
+      POSTGRES_DB: steering
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      JWT_SECRET: "${JWT_SECRET:-}"
+      API_USERS: "${API_USERS:-}"
+      JWT_TTL_MINUTES: "${JWT_TTL_MINUTES:-60}"
+      INFERENCE_ENABLED: "0"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    volumes:
+      - api-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=5).close()"]
+      interval: 5s
+      timeout: 6s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  api-data:
+  postgres-data:
