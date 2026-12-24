@@ -1,0 +1,1681 @@
+openapi: 3.1.0
+info:
+  title: SAE Steering
+  description: Сравнение тонов ответов Gemma 3 1B-IT. Исходные эксперименты `ratings-06` и `pairs-01`
+    читаются из чекпойнта 03. Созданные расчёты хранятся до перезапуска процесса. Для защищённых операций
+    получите JWT через POST /auth/token и вставьте access_token в Authorize.
+  version: 1.0.0
+paths:
+  /info:
+    get:
+      tags:
+      - Сервис
+      summary: Назначение сервиса и модели
+      operationId: info_info_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceInfo'
+        '503':
+          description: Данные или компонент сервиса недоступны
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /health:
+    get:
+      tags:
+      - Сервис
+      summary: Готовность каталога и состояние генерации
+      description: Каталог доступен при отключённой генерации. Проверка не загружает веса.
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthRead'
+        '503':
+          description: Данные или компонент сервиса недоступны
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /auth/token:
+    post:
+      tags:
+      - Авторизация
+      summary: Получить JWT
+      description: Проверяет логин и пароль по хешам Argon2 в API_USERS.
+      operationId: login_auth_token_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRead'
+        '503':
+          description: Данные или компонент сервиса недоступны
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Неверные учётные данные или токен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /experiments:
+    get:
+      tags:
+      - Эксперименты
+      summary: Список запусков
+      operationId: list_experiments_experiments_get
+      parameters:
+      - name: protocol
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - enum:
+            - ratings
+            - pairwise
+            type: string
+          - type: 'null'
+          title: Protocol
+      - name: status
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - enum:
+            - running
+            - completed
+            - failed
+            type: string
+          - type: 'null'
+          title: Status
+      - name: dataset_version
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Dataset Version
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 20
+          title: Limit
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Offset
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExperimentPage'
+        '503':
+          description: Данные или компонент сервиса недоступны
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - Эксперименты
+      summary: Повторно оценить эффект
+      description: 'Пересчитывает метрики и интервалы по сохранённым наблюдениям ratings-06
+
+        или pairs-01. Без категории участвуют все 100 тестовых запросов.'
+      operationId: create_experiment_experiments_post
+      security:
+      - BearerJWT: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnalysisRequest-Input'
+            examples:
+              ratings:
+                summary: Оценки на запросах о путешествиях
+                value:
+                  source_experiment_id: ratings-06
+                  category: travel
+                  seed: 42
+                  n_boot: 2000
+              pairwise:
+                summary: Голоса по всей выборке
+                value:
+                  source_experiment_id: pairs-01
+                  seed: 42
+                  n_boot: 2000
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExperimentRead'
+        '503':
+          description: Данные или компонент сервиса недоступны
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '400':
+          description: Недоступная конфигурация или незавершённый расчёт
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Неверные учётные данные или токен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Эксперимент или пример не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /experiments/{id}/metrics:
+    get:
+      tags:
+      - Эксперименты
+      summary: Метрики и 95%-е интервалы
+      description: 'Укажите ratings-06 для баллов или pairs-01 для голосов.
+
+        Фильтры применяются после расчёта. В сравнениях method — оцениваемый метод.'
+      operationId: get_metrics_experiments__id__metrics_get
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Id
+      - name: target
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - enum:
+            - Joy
+            - Excitement
+            - Gratitude
+            - Calmness
+            - Sadness
+            - Frustration
+            - Anxiety
+            - Surprise
+            type: string
+          - type: 'null'
+          title: Target
+      - name: method
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - enum:
+            - baseline
+            - prompting
+            - steering
+            type: string
+          - type: 'null'
+          title: Method
+      - name: metric
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - enum:
+            - tone
+            - task
+            - coherence
+            type: string
+          - type: 'null'
+          title: Metric
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/RatingsMetrics'
+                - $ref: '#/components/schemas/PairwiseMetrics'
+                discriminator:
+                  propertyName: protocol
+                  mapping:
+                    ratings: '#/components/schemas/RatingsMetrics'
+                    pairwise: '#/components/schemas/PairwiseMetrics'
+                title: Response Get Metrics Experiments  Id  Metrics Get
+        '503':
+          description: Данные или компонент сервиса недоступны
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '400':
+          description: Недоступная конфигурация или незавершённый расчёт
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Эксперимент или пример не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /models/compare:
+    get:
+      tags:
+      - Сравнение
+      summary: Сравнить методы на одинаковых запросах
+      description: 'Для ratings-06 доступны prompting против baseline и steering против baseline
+
+        или prompting для Sadness и Frustration. Для pairs-01 — prompting против baseline.
+
+        Доля предпочтения рассчитана только по согласованным парам.'
+      operationId: compare_models_compare_get
+      parameters:
+      - name: experiment_id
+        in: query
+        required: true
+        schema:
+          type: string
+          examples:
+          - ratings-06
+          title: Experiment Id
+      - name: target
+        in: query
+        required: true
+        schema:
+          enum:
+          - Joy
+          - Excitement
+          - Gratitude
+          - Calmness
+          - Sadness
+          - Frustration
+          - Anxiety
+          - Surprise
+          type: string
+          examples:
+          - Sadness
+          title: Target
+      - name: method
+        in: query
+        required: true
+        schema:
+          enum:
+          - baseline
+          - prompting
+          - steering
+          type: string
+          examples:
+          - steering
+          title: Method
+      - name: reference
+        in: query
+        required: false
+        schema:
+          enum:
+          - baseline
+          - prompting
+          - steering
+          type: string
+          default: baseline
+          title: Reference
+      - name: metric
+        in: query
+        required: false
+        schema:
+          enum:
+          - tone
+          - task
+          - coherence
+          type: string
+          default: tone
+          title: Metric
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                oneOf:
+                - $ref: '#/components/schemas/RatingComparison'
+                - $ref: '#/components/schemas/PairwiseComparison'
+                discriminator:
+                  propertyName: protocol
+                  mapping:
+                    ratings: '#/components/schemas/RatingComparison'
+                    pairwise: '#/components/schemas/PairwiseComparison'
+                title: Response Compare Models Compare Get
+        '503':
+          description: Данные или компонент сервиса недоступны
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '400':
+          description: Недоступная конфигурация или незавершённый расчёт
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Эксперимент или пример не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /experiments/{id}/examples:
+    get:
+      tags:
+      - Эксперименты
+      summary: Тексты ответов и решения судьи
+      description: Единица выдачи — один запрос и один тон. Например, a2_098 и Frustration.
+      operationId: examples_experiments__id__examples_get
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Id
+      - name: prompt_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Prompt Id
+      - name: target
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - enum:
+            - Joy
+            - Excitement
+            - Gratitude
+            - Calmness
+            - Sadness
+            - Frustration
+            - Anxiety
+            - Surprise
+            type: string
+          - type: 'null'
+          title: Target
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 10
+          title: Limit
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Offset
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExamplePage'
+        '503':
+          description: Данные или компонент сервиса недоступны
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '400':
+          description: Недоступная конфигурация или незавершённый расчёт
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Эксперимент или пример не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /experiments/{id}:
+    delete:
+      tags:
+      - Эксперименты
+      summary: Удалить свой расчёт
+      description: Исходные эксперименты защищены от удаления.
+      operationId: delete_experiment_experiments__id__delete
+      security:
+      - BearerJWT: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Id
+      responses:
+        '204':
+          description: Successful Response
+        '503':
+          description: Данные или компонент сервиса недоступны
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '400':
+          description: Недоступная конфигурация или незавершённый расчёт
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Неверные учётные данные или токен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Нет прав на удаление эксперимента
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Эксперимент или пример не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /forward:
+    post:
+      tags:
+      - Генерация
+      summary: Сгенерировать ответ Gemma
+      description: 'Для baseline передайте только prompt и method. Для prompting укажите один
+
+        из восьми тонов. Для steering доступны Sadness и Frustration. Нужна CUDA.'
+      operationId: forward_forward_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - $ref: '#/components/schemas/BaselineRequest'
+              - $ref: '#/components/schemas/PromptingRequest'
+              - $ref: '#/components/schemas/SteeringRequest'
+              title: Body
+              discriminator:
+                propertyName: method
+                mapping:
+                  baseline: '#/components/schemas/BaselineRequest'
+                  prompting: '#/components/schemas/PromptingRequest'
+                  steering: '#/components/schemas/SteeringRequest'
+            examples:
+              baseline:
+                summary: baseline
+                value:
+                  method: baseline
+                  prompt: Write a short review of a translation app.
+                  max_new_tokens: 128
+              prompting:
+                summary: prompting
+                value:
+                  method: prompting
+                  prompt: Write a short review of a translation app.
+                  max_new_tokens: 128
+                  target: Joy
+              steering:
+                summary: steering
+                value:
+                  method: steering
+                  prompt: Write a short review of a translation app.
+                  max_new_tokens: 128
+                  target: Frustration
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForwardRead'
+        '503':
+          description: Данные или компонент сервиса недоступны
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '400':
+          description: Недоступная конфигурация или незавершённый расчёт
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Неверные учётные данные или токен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - BearerJWT: []
+components:
+  schemas:
+    AnalysisRequest-Input:
+      properties:
+        source_experiment_id:
+          type: string
+          minLength: 1
+          title: Source Experiment Id
+          examples:
+          - ratings-06
+        category:
+          anyOf:
+          - type: string
+            enum:
+            - everyday_life
+            - nature
+            - travel
+            - food
+            - technology
+            - education
+            - work
+            - art_and_culture
+            - hobbies_and_leisure
+            - communication
+          - type: 'null'
+          title: Category
+        seed:
+          type: integer
+          maximum: 4294967295.0
+          minimum: 0.0
+          title: Seed
+          default: 42
+        n_boot:
+          type: integer
+          maximum: 10000.0
+          minimum: 100.0
+          title: N Boot
+          default: 2000
+      additionalProperties: false
+      type: object
+      required:
+      - source_experiment_id
+      title: AnalysisRequest
+    AnalysisRequest-Output:
+      properties:
+        source_experiment_id:
+          type: string
+          minLength: 1
+          title: Source Experiment Id
+          examples:
+          - ratings-06
+        category:
+          anyOf:
+          - type: string
+            enum:
+            - everyday_life
+            - nature
+            - travel
+            - food
+            - technology
+            - education
+            - work
+            - art_and_culture
+            - hobbies_and_leisure
+            - communication
+          - type: 'null'
+          title: Category
+        seed:
+          type: integer
+          maximum: 4294967295.0
+          minimum: 0.0
+          title: Seed
+          default: 42
+        n_boot:
+          type: integer
+          maximum: 10000.0
+          minimum: 100.0
+          title: N Boot
+          default: 2000
+      additionalProperties: false
+      type: object
+      required:
+      - source_experiment_id
+      - category
+      - seed
+      - n_boot
+      title: AnalysisRequest
+    Answer:
+      properties:
+        method:
+          type: string
+          enum:
+          - baseline
+          - prompting
+          - steering
+          title: Method
+        text:
+          type: string
+          title: Text
+        n_tokens:
+          type: integer
+          title: N Tokens
+        hit_limit:
+          type: boolean
+          title: Hit Limit
+        feature:
+          anyOf:
+          - $ref: '#/components/schemas/Feature'
+          - type: 'null'
+        scores:
+          anyOf:
+          - $ref: '#/components/schemas/Scores'
+          - type: 'null'
+      additionalProperties: false
+      type: object
+      required:
+      - method
+      - text
+      - n_tokens
+      - hit_limit
+      - feature
+      - scores
+      title: Answer
+    BaselineRequest:
+      properties:
+        prompt:
+          type: string
+          maxLength: 8000
+          minLength: 1
+          title: Prompt
+        max_new_tokens:
+          type: integer
+          maximum: 320.0
+          minimum: 1.0
+          title: Max New Tokens
+          default: 320
+        method:
+          type: string
+          const: baseline
+          title: Method
+      additionalProperties: false
+      type: object
+      required:
+      - prompt
+      - method
+      title: BaselineRequest
+    Error:
+      properties:
+        detail:
+          type: string
+          title: Detail
+      additionalProperties: false
+      type: object
+      required:
+      - detail
+      title: Error
+    Example:
+      properties:
+        prompt_id:
+          type: string
+          title: Prompt Id
+        prompt:
+          type: string
+          title: Prompt
+        category:
+          type: string
+          enum:
+          - everyday_life
+          - nature
+          - travel
+          - food
+          - technology
+          - education
+          - work
+          - art_and_culture
+          - hobbies_and_leisure
+          - communication
+          title: Category
+        target:
+          type: string
+          enum:
+          - Joy
+          - Excitement
+          - Gratitude
+          - Calmness
+          - Sadness
+          - Frustration
+          - Anxiety
+          - Surprise
+          title: Target
+        answers:
+          items:
+            $ref: '#/components/schemas/Answer'
+          type: array
+          title: Answers
+        votes:
+          items:
+            $ref: '#/components/schemas/Vote'
+          type: array
+          title: Votes
+      additionalProperties: false
+      type: object
+      required:
+      - prompt_id
+      - prompt
+      - category
+      - target
+      - answers
+      - votes
+      title: Example
+    ExamplePage:
+      properties:
+        total:
+          type: integer
+          title: Total
+        items:
+          items:
+            $ref: '#/components/schemas/Example'
+          type: array
+          title: Items
+      additionalProperties: false
+      type: object
+      required:
+      - total
+      - items
+      title: ExamplePage
+    ExperimentPage:
+      properties:
+        total:
+          type: integer
+          title: Total
+        items:
+          items:
+            $ref: '#/components/schemas/ExperimentRead'
+          type: array
+          title: Items
+      additionalProperties: false
+      type: object
+      required:
+      - total
+      - items
+      title: ExperimentPage
+    ExperimentRead:
+      properties:
+        id:
+          type: string
+          title: Id
+        protocol:
+          type: string
+          enum:
+          - ratings
+          - pairwise
+          title: Protocol
+        status:
+          type: string
+          enum:
+          - running
+          - completed
+          - failed
+          title: Status
+        dataset_version:
+          type: string
+          title: Dataset Version
+        n_prompts:
+          type: integer
+          title: N Prompts
+        methods:
+          items:
+            type: string
+            enum:
+            - baseline
+            - prompting
+            - steering
+          type: array
+          title: Methods
+        steering_targets:
+          items:
+            type: string
+            enum:
+            - Joy
+            - Excitement
+            - Gratitude
+            - Calmness
+            - Sadness
+            - Frustration
+            - Anxiety
+            - Surprise
+          type: array
+          title: Steering Targets
+        model:
+          type: string
+          title: Model
+        model_revision:
+          type: string
+          title: Model Revision
+        judge:
+          type: string
+          title: Judge
+        judge_revision:
+          type: string
+          title: Judge Revision
+        parameters:
+          $ref: '#/components/schemas/AnalysisRequest-Output'
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - protocol
+      - status
+      - dataset_version
+      - n_prompts
+      - methods
+      - steering_targets
+      - model
+      - model_revision
+      - judge
+      - judge_revision
+      - parameters
+      title: ExperimentRead
+    Feature:
+      properties:
+        layer:
+          type: integer
+          title: Layer
+        feature_id:
+          type: integer
+          title: Feature Id
+        label:
+          type: string
+          title: Label
+        alpha:
+          type: number
+          title: Alpha
+        fraction:
+          type: number
+          title: Fraction
+        sae_id:
+          type: string
+          title: Sae Id
+      additionalProperties: false
+      type: object
+      required:
+      - layer
+      - feature_id
+      - label
+      - alpha
+      - fraction
+      - sae_id
+      title: Feature
+    ForwardRead:
+      properties:
+        method:
+          type: string
+          enum:
+          - baseline
+          - prompting
+          - steering
+          title: Method
+        text:
+          type: string
+          title: Text
+        n_tokens:
+          type: integer
+          title: N Tokens
+        hit_limit:
+          type: boolean
+          title: Hit Limit
+        feature:
+          anyOf:
+          - $ref: '#/components/schemas/Feature'
+          - type: 'null'
+        model:
+          type: string
+          title: Model
+        model_revision:
+          type: string
+          title: Model Revision
+        target:
+          anyOf:
+          - type: string
+            enum:
+            - Joy
+            - Excitement
+            - Gratitude
+            - Calmness
+            - Sadness
+            - Frustration
+            - Anxiety
+            - Surprise
+          - type: 'null'
+          title: Target
+      additionalProperties: false
+      type: object
+      required:
+      - method
+      - text
+      - n_tokens
+      - hit_limit
+      - feature
+      - model
+      - model_revision
+      - target
+      title: ForwardRead
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    HealthRead:
+      properties:
+        status:
+          type: string
+          const: ok
+          title: Status
+        dataset_version:
+          type: string
+          title: Dataset Version
+        inference:
+          type: string
+          enum:
+          - disabled
+          - loading
+          - ready
+          - error
+          - idle
+          title: Inference
+      additionalProperties: false
+      type: object
+      required:
+      - status
+      - dataset_version
+      - inference
+      title: HealthRead
+    LoginRequest:
+      properties:
+        login:
+          type: string
+          maxLength: 128
+          minLength: 1
+          title: Login
+        password:
+          type: string
+          maxLength: 1024
+          minLength: 1
+          format: password
+          title: Password
+          writeOnly: true
+      additionalProperties: false
+      type: object
+      required:
+      - login
+      - password
+      title: LoginRequest
+    MetricMean:
+      properties:
+        metric:
+          type: string
+          enum:
+          - tone
+          - task
+          - coherence
+          title: Metric
+        mean:
+          type: number
+          title: Mean
+      additionalProperties: false
+      type: object
+      required:
+      - metric
+      - mean
+      title: MetricMean
+    PairwiseComparison:
+      properties:
+        experiment_id:
+          type: string
+          title: Experiment Id
+        target:
+          type: string
+          enum:
+          - Joy
+          - Excitement
+          - Gratitude
+          - Calmness
+          - Sadness
+          - Frustration
+          - Anxiety
+          - Surprise
+          title: Target
+        metric:
+          type: string
+          enum:
+          - tone
+          - task
+          - coherence
+          title: Metric
+        method:
+          type: string
+          enum:
+          - baseline
+          - prompting
+          - steering
+          title: Method
+        reference:
+          type: string
+          enum:
+          - baseline
+          - prompting
+          - steering
+          title: Reference
+        n:
+          type: integer
+          title: N
+        protocol:
+          type: string
+          const: pairwise
+          title: Protocol
+          default: pairwise
+        key:
+          type: string
+          title: Key
+        valid:
+          type: integer
+          title: Valid
+        wins:
+          type: integer
+          title: Wins
+        ties:
+          type: integer
+          title: Ties
+        losses:
+          type: integer
+          title: Losses
+        inconsistent:
+          type: integer
+          title: Inconsistent
+        consistency:
+          type: number
+          title: Consistency
+        order_flip:
+          type: number
+          title: Order Flip
+        tie_switch:
+          type: number
+          title: Tie Switch
+        first_position_rate:
+          type: number
+          title: First Position Rate
+        preference:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Preference
+          description: (wins + 0.5 × ties) / valid
+        low95:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Low95
+        high95:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: High95
+      additionalProperties: false
+      type: object
+      required:
+      - experiment_id
+      - target
+      - metric
+      - method
+      - reference
+      - n
+      - protocol
+      - key
+      - valid
+      - wins
+      - ties
+      - losses
+      - inconsistent
+      - consistency
+      - order_flip
+      - tie_switch
+      - first_position_rate
+      - preference
+      - low95
+      - high95
+      title: PairwiseComparison
+    PairwiseMetrics:
+      properties:
+        protocol:
+          type: string
+          const: pairwise
+          title: Protocol
+          default: pairwise
+        experiment_id:
+          type: string
+          title: Experiment Id
+        comparisons:
+          items:
+            $ref: '#/components/schemas/PairwiseComparison'
+          type: array
+          title: Comparisons
+      additionalProperties: false
+      type: object
+      required:
+      - protocol
+      - experiment_id
+      - comparisons
+      title: PairwiseMetrics
+    PromptingRequest:
+      properties:
+        prompt:
+          type: string
+          maxLength: 8000
+          minLength: 1
+          title: Prompt
+        max_new_tokens:
+          type: integer
+          maximum: 320.0
+          minimum: 1.0
+          title: Max New Tokens
+          default: 320
+        method:
+          type: string
+          const: prompting
+          title: Method
+        target:
+          type: string
+          enum:
+          - Joy
+          - Excitement
+          - Gratitude
+          - Calmness
+          - Sadness
+          - Frustration
+          - Anxiety
+          - Surprise
+          title: Target
+      additionalProperties: false
+      type: object
+      required:
+      - prompt
+      - method
+      - target
+      title: PromptingRequest
+    RatingComparison:
+      properties:
+        experiment_id:
+          type: string
+          title: Experiment Id
+        target:
+          type: string
+          enum:
+          - Joy
+          - Excitement
+          - Gratitude
+          - Calmness
+          - Sadness
+          - Frustration
+          - Anxiety
+          - Surprise
+          title: Target
+        metric:
+          type: string
+          enum:
+          - tone
+          - task
+          - coherence
+          title: Metric
+        method:
+          type: string
+          enum:
+          - baseline
+          - prompting
+          - steering
+          title: Method
+        reference:
+          type: string
+          enum:
+          - baseline
+          - prompting
+          - steering
+          title: Reference
+        n:
+          type: integer
+          title: N
+        protocol:
+          type: string
+          const: ratings
+          title: Protocol
+          default: ratings
+        method_mean:
+          type: number
+          title: Method Mean
+        reference_mean:
+          type: number
+          title: Reference Mean
+        delta:
+          type: number
+          title: Delta
+          description: Средняя парная разность method − reference
+        low95:
+          type: number
+          title: Low95
+        high95:
+          type: number
+          title: High95
+      additionalProperties: false
+      type: object
+      required:
+      - experiment_id
+      - target
+      - metric
+      - method
+      - reference
+      - n
+      - protocol
+      - method_mean
+      - reference_mean
+      - delta
+      - low95
+      - high95
+      title: RatingComparison
+    RatingSummary:
+      properties:
+        target:
+          type: string
+          enum:
+          - Joy
+          - Excitement
+          - Gratitude
+          - Calmness
+          - Sadness
+          - Frustration
+          - Anxiety
+          - Surprise
+          title: Target
+        method:
+          type: string
+          enum:
+          - baseline
+          - prompting
+          - steering
+          title: Method
+        n:
+          type: integer
+          title: N
+        means:
+          items:
+            $ref: '#/components/schemas/MetricMean'
+          type: array
+          title: Means
+        n_tokens:
+          type: number
+          title: N Tokens
+          description: Средняя длина ответа в токенах
+        hit_limit:
+          type: number
+          title: Hit Limit
+          description: Доля ответов, достигших лимита генерации
+        repeat3:
+          type: number
+          title: Repeat3
+        kl:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Kl
+        ppl:
+          type: number
+          title: Ppl
+      additionalProperties: false
+      type: object
+      required:
+      - target
+      - method
+      - n
+      - means
+      - n_tokens
+      - hit_limit
+      - repeat3
+      - kl
+      - ppl
+      title: RatingSummary
+    RatingsMetrics:
+      properties:
+        protocol:
+          type: string
+          const: ratings
+          title: Protocol
+          default: ratings
+        experiment_id:
+          type: string
+          title: Experiment Id
+        summaries:
+          items:
+            $ref: '#/components/schemas/RatingSummary'
+          type: array
+          title: Summaries
+        comparisons:
+          items:
+            $ref: '#/components/schemas/RatingComparison'
+          type: array
+          title: Comparisons
+      additionalProperties: false
+      type: object
+      required:
+      - protocol
+      - experiment_id
+      - summaries
+      - comparisons
+      title: RatingsMetrics
+    Scores:
+      properties:
+        tone:
+          type: integer
+          title: Tone
+        task:
+          type: integer
+          title: Task
+        coherence:
+          type: integer
+          title: Coherence
+      additionalProperties: false
+      type: object
+      required:
+      - tone
+      - task
+      - coherence
+      title: Scores
+    ServiceInfo:
+      properties:
+        purpose:
+          type: string
+          title: Purpose
+        model:
+          type: string
+          title: Model
+        judge:
+          type: string
+          title: Judge
+        sae:
+          type: string
+          title: Sae
+        protocols:
+          items:
+            type: string
+            enum:
+            - ratings
+            - pairwise
+          type: array
+          title: Protocols
+        methods:
+          items:
+            type: string
+            enum:
+            - baseline
+            - prompting
+            - steering
+          type: array
+          title: Methods
+        targets:
+          items:
+            type: string
+            enum:
+            - Joy
+            - Excitement
+            - Gratitude
+            - Calmness
+            - Sadness
+            - Frustration
+            - Anxiety
+            - Surprise
+          type: array
+          title: Targets
+        inference:
+          type: string
+          enum:
+          - disabled
+          - loading
+          - ready
+          - error
+          - idle
+          title: Inference
+      additionalProperties: false
+      type: object
+      required:
+      - purpose
+      - model
+      - judge
+      - sae
+      - protocols
+      - methods
+      - targets
+      - inference
+      title: ServiceInfo
+    SteeringRequest:
+      properties:
+        prompt:
+          type: string
+          maxLength: 8000
+          minLength: 1
+          title: Prompt
+        max_new_tokens:
+          type: integer
+          maximum: 320.0
+          minimum: 1.0
+          title: Max New Tokens
+          default: 320
+        method:
+          type: string
+          const: steering
+          title: Method
+        target:
+          type: string
+          enum:
+          - Joy
+          - Excitement
+          - Gratitude
+          - Calmness
+          - Sadness
+          - Frustration
+          - Anxiety
+          - Surprise
+          title: Target
+      additionalProperties: false
+      type: object
+      required:
+      - prompt
+      - method
+      - target
+      title: SteeringRequest
+    TokenRead:
+      properties:
+        access_token:
+          type: string
+          title: Access Token
+        token_type:
+          type: string
+          const: bearer
+          title: Token Type
+          default: bearer
+        expires_in:
+          type: integer
+          title: Expires In
+          description: Срок действия в секундах
+      additionalProperties: false
+      type: object
+      required:
+      - access_token
+      - token_type
+      - expires_in
+      title: TokenRead
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+    Vote:
+      properties:
+        metric:
+          type: string
+          enum:
+          - tone
+          - task
+          - coherence
+          title: Metric
+        first:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          title: First
+        reverse:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          title: Reverse
+        label:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - inconsistent
+          title: Label
+          description: A — инструкция, B — обычный ответ, C — ничья
+      additionalProperties: false
+      type: object
+      required:
+      - metric
+      - first
+      - reverse
+      - label
+      title: Vote
+  securitySchemes:
+    BearerJWT:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
